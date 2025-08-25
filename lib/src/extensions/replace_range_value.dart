@@ -2,13 +2,12 @@ extension ReplaceRangeValueExtension<T> on Iterable<T> {
   /// Replaces the elements in the range [start] (inclusive) to [start] + [count]
   /// (exclusive) with [value].
   ///
-  /// If [start] is greater than the length of the iterable, or if [start]
-  /// is equal to [endIndex], the iterable is unchanged. If [endIndex] is greater
+  /// If [start] is greater than the length of the iterable, or if [count]
+  /// is equal to zero, the iterable is unchanged. If [start] + [count] is greater
   /// than the length of the iterable, the elements from [start] to the end
   /// of the iterable will be replaced.
   ///
-  /// If [start] or [endIndex] is less than zero, an [RangeError] is thrown.
-  /// If [endIndex] is less than [start], an [ArgumentError] is thrown.
+  /// If [start] or [count] is less than zero, an [RangeError] is thrown.
   Iterable<T> replaceRangeValue(
     T value, {
     required int start,

@@ -3,7 +3,7 @@ description: The power of lazy-evaluated enumerables in your hands! (A port of f
 version: 2.1.0
 homepage: https://github.com/abion47/darq
 repository: https://github.com/abion47/darq
-issue_tracker: https://github.com/abion47/darq/issues
+issue_tracker: https://github.com/Abion47/darq/issues
 
 environment:
   sdk: ">=3.0.0 <4.0.0" 

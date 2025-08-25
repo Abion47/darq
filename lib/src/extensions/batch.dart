@@ -24,7 +24,7 @@ extension BatchExtension<T> on Iterable<T> {
 
     var package = <T>[];
 
-    for (var v in this) {
+    for (final v in this) {
       package.add(v);
       if (package.length >= size) {
         yield package;

@@ -18,15 +18,15 @@ void main() {
       expect(results, [
         {
           'key': 'a',
-          'chars': ['a', 'a']
+          'chars': ['a', 'a'],
         },
         {
           'key': 'b',
-          'chars': ['b']
+          'chars': ['b'],
         },
         {
           'key': 'c',
-          'chars': ['c', 'c', 'c']
+          'chars': ['c', 'c', 'c'],
         },
       ]);
     });

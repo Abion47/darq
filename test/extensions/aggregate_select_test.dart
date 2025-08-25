@@ -4,8 +4,8 @@ import 'package:test/test.dart';
 void main() {
   group('aggregateSelect', () {
     test('on ints: addition', () {
-      var list = [0, 1, 2, 3, 4];
-      var result = list.aggregateSelect<int>(0, (a, b) => a + b);
+      final list = [0, 1, 2, 3, 4];
+      final result = list.aggregateSelect<int>(0, (a, b) => a + b);
       expect(result, equals(10));
     });
 

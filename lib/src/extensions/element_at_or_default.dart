@@ -28,7 +28,11 @@ extension ElementAtOrDefaultExtension<T> on Iterable<T> {
   T elementAtOrDefault(int index, {required T defaultValue}) {
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     if (this is List) {
@@ -38,7 +42,7 @@ extension ElementAtOrDefaultExtension<T> on Iterable<T> {
     }
 
     var i = 0;
-    for (var v in this) {
+    for (final v in this) {
       if (index == i) return v;
       i++;
     }

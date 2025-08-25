@@ -10,10 +10,12 @@ extension IndexExtension<T> on Iterable<T> {
   ///
   /// A value can be provided for [descending] as well. If true, the indices in the returned
   /// iterable will count down from the starting index. (Defaults to false)
-  Iterable<MapEntry<int, T>> index(
-      [int startIndex = 0, bool descending = false]) sync* {
+  Iterable<MapEntry<int, T>> index([
+    int startIndex = 0,
+    bool descending = false,
+  ]) sync* {
     var index = startIndex;
-    for (var o in this) {
+    for (final o in this) {
       yield MapEntry(index, o);
       index += descending ? -1 : 1;
     }

@@ -1,4 +1,4 @@
-import 'prepend.dart';
+import 'package:darq/src/extensions/prepend.dart';
 
 extension TryInsertExtension<T> on Iterable<T> {
   /// Inserts an element into the iterable at the specified index.
@@ -16,8 +16,12 @@ extension TryInsertExtension<T> on Iterable<T> {
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;
@@ -47,8 +51,12 @@ extension TryInsertExtension<T> on Iterable<T> {
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;
@@ -79,8 +87,12 @@ extension TryInsertExtension<T> on Iterable<T> {
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;
@@ -112,8 +124,12 @@ extension TryInsertExtension<T> on Iterable<T> {
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;
@@ -146,8 +162,12 @@ extension TryInsertExtension<T> on Iterable<T> {
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;
@@ -181,8 +201,12 @@ extension TryInsertExtension<T> on Iterable<T> {
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;
@@ -212,14 +236,26 @@ extension TryInsertExtension<T> on Iterable<T> {
   /// If iteration of this iterable is exausted before the position [index]
   /// is reached, the given elements are not inserted and this iterable is unchanged.
   Iterable<T> tryInsert7(
-      int index, T v1, T v2, T v3, T v4, T v5, T v6, T v7) sync* {
+    int index,
+    T v1,
+    T v2,
+    T v3,
+    T v4,
+    T v5,
+    T v6,
+    T v7,
+  ) sync* {
     if (index == 0) {
       yield* prepend7(v1, v2, v3, v4, v5, v6, v7);
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;
@@ -250,14 +286,27 @@ extension TryInsertExtension<T> on Iterable<T> {
   /// If iteration of this iterable is exausted before the position [index]
   /// is reached, the given elements are not inserted and this iterable is unchanged.
   Iterable<T> tryInsert8(
-      int index, T v1, T v2, T v3, T v4, T v5, T v6, T v7, T v8) sync* {
+    int index,
+    T v1,
+    T v2,
+    T v3,
+    T v4,
+    T v5,
+    T v6,
+    T v7,
+    T v8,
+  ) sync* {
     if (index == 0) {
       yield* prepend8(v1, v2, v3, v4, v5, v6, v7, v8);
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;
@@ -289,14 +338,28 @@ extension TryInsertExtension<T> on Iterable<T> {
   /// If iteration of this iterable is exausted before the position [index]
   /// is reached, the given elements are not inserted and this iterable is unchanged.
   Iterable<T> tryInsert9(
-      int index, T v1, T v2, T v3, T v4, T v5, T v6, T v7, T v8, T v9) sync* {
+    int index,
+    T v1,
+    T v2,
+    T v3,
+    T v4,
+    T v5,
+    T v6,
+    T v7,
+    T v8,
+    T v9,
+  ) sync* {
     if (index == 0) {
       yield* prepend9(v1, v2, v3, v4, v5, v6, v7, v8, v9);
       return;
     }
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;

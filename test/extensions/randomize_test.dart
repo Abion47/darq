@@ -8,7 +8,7 @@ void main() {
       final randomized1 = list.randomize();
       expect(randomized1.length, list.length);
 
-      for (var i in randomized1) {
+      for (final i in randomized1) {
         expect(list.contains(i), isTrue);
       }
 

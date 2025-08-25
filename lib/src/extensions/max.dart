@@ -1,4 +1,4 @@
-import '../utility/equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension MaxExtension<T> on Iterable<T> {
   /// Returns the maximum value in the iterable.

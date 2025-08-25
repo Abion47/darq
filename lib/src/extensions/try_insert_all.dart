@@ -10,8 +10,12 @@ extension TryInsertAllExtension<T> on Iterable<T> {
   /// is reached, the elements in [other] are not inserted and this iterable is unchanged.
   Iterable<T> tryInsertAll(int index, Iterable<T> other) sync* {
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'Parameter "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'Parameter "index" must be greater than or equal to zero.',
+      );
     }
 
     if (index == 0) {

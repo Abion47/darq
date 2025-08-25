@@ -33,7 +33,7 @@ extension AggregateRightSelectExtension<T> on Iterable<T> {
     TResult Function(TResult aggregate, T element) aggregator,
   ) {
     final stack = Queue<T>();
-    for (var obj in this) {
+    for (final obj in this) {
       stack.add(obj);
     }
 

@@ -1,4 +1,4 @@
-import 'prepend.dart';
+import 'package:darq/src/extensions/prepend.dart';
 
 extension InsertOrAppendExtension<T> on Iterable<T> {
   /// Inserts an element into the iterable at the specified index.
@@ -17,7 +17,11 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;
@@ -52,7 +56,11 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;
@@ -89,7 +97,11 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;
@@ -128,7 +140,11 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;
@@ -169,7 +185,11 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;
@@ -206,14 +226,25 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
   /// If iteration of the underlying iterable is exausted before the position [index]
   /// is reached, the elements are added to the end iterable as if calling [append](https://pub.dev/documentation/darq/latest/darq/AppendExtension/append.html).
   Iterable<T> insertOrAppend6(
-      int index, T v1, T v2, T v3, T v4, T v5, T v6) sync* {
+    int index,
+    T v1,
+    T v2,
+    T v3,
+    T v4,
+    T v5,
+    T v6,
+  ) sync* {
     if (index == 0) {
       yield* prepend6(v1, v2, v3, v4, v5, v6);
       return;
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;
@@ -252,14 +283,26 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
   /// If iteration of the underlying iterable is exausted before the position [index]
   /// is reached, the elements are added to the end iterable as if calling [append](https://pub.dev/documentation/darq/latest/darq/AppendExtension/append.html).
   Iterable<T> insertOrAppend7(
-      int index, T v1, T v2, T v3, T v4, T v5, T v6, T v7) sync* {
+    int index,
+    T v1,
+    T v2,
+    T v3,
+    T v4,
+    T v5,
+    T v6,
+    T v7,
+  ) sync* {
     if (index == 0) {
       yield* prepend7(v1, v2, v3, v4, v5, v6, v7);
       return;
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;
@@ -300,14 +343,27 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
   /// If iteration of the underlying iterable is exausted before the position [index]
   /// is reached, the elements are added to the end iterable as if calling [append](https://pub.dev/documentation/darq/latest/darq/AppendExtension/append.html).
   Iterable<T> insertOrAppend8(
-      int index, T v1, T v2, T v3, T v4, T v5, T v6, T v7, T v8) sync* {
+    int index,
+    T v1,
+    T v2,
+    T v3,
+    T v4,
+    T v5,
+    T v6,
+    T v7,
+    T v8,
+  ) sync* {
     if (index == 0) {
       yield* prepend8(v1, v2, v3, v4, v5, v6, v7, v8);
       return;
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;
@@ -350,14 +406,28 @@ extension InsertOrAppendExtension<T> on Iterable<T> {
   /// If iteration of the underlying iterable is exausted before the position [index]
   /// is reached, the elements are added to the end iterable as if calling [append](https://pub.dev/documentation/darq/latest/darq/AppendExtension/append.html).
   Iterable<T> insertOrAppend9(
-      int index, T v1, T v2, T v3, T v4, T v5, T v6, T v7, T v8, T v9) sync* {
+    int index,
+    T v1,
+    T v2,
+    T v3,
+    T v4,
+    T v5,
+    T v6,
+    T v7,
+    T v8,
+    T v9,
+  ) sync* {
     if (index == 0) {
       yield* prepend9(v1, v2, v3, v4, v5, v6, v7, v8, v9);
       return;
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;

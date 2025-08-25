@@ -1,4 +1,4 @@
-import '../utility/equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension ExcludeExtension<T> on Iterable<T> {
   /// Returns all elements in this iterable except those that are equal to
@@ -9,9 +9,9 @@ extension ExcludeExtension<T> on Iterable<T> {
   }) sync* {
     comparer ??= EqualityComparer.forType<T>().compare;
 
-    for (var o in this) {
+    for (final o in this) {
       if (!comparer(value, o)) {
-        yield (o);
+        yield o;
       }
     }
   }

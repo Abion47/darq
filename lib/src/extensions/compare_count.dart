@@ -1,4 +1,4 @@
-import 'count.dart';
+import 'package:darq/src/extensions/count.dart';
 
 extension CompareCountExtension<T> on Iterable<T> {
   /// Compares the length of this iterable and [other] and returns an

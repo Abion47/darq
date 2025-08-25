@@ -1,5 +1,5 @@
-import '../utility/equality_comparer.dart';
-import '../utility/ordered.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/ordered.dart';
 
 extension ThenByDescendingExtension<T> on Iterable<T> {
   /// Adds a secondary sorting pass to iteration in ascending
@@ -42,7 +42,8 @@ extension ThenByDescendingExtension<T> on Iterable<T> {
   }) {
     if (this is! InternalOrderedIterable) {
       throw UnsupportedError(
-          'thenByDescending must be called immediately following a call to orderBy, orderByDescending, thenBy, or thenByDescending.');
+        'thenByDescending must be called immediately following a call to orderBy, orderByDescending, thenBy, or thenByDescending.',
+      );
     }
     keyComparer ??= EqualityComparer.forType<TKey>();
     return (this as OrderedIterable<T>)

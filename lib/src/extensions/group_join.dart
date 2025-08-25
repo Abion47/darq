@@ -1,5 +1,5 @@
-import '../utility/equality_comparer.dart';
-import '../utility/grouping.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/grouping.dart';
 
 extension GroupJoinExtension<T> on Iterable<T> {
   /// Joins elements in the iterable with a group of all elements in the
@@ -89,7 +89,13 @@ extension GroupJoinExtension<T> on Iterable<T> {
     innerKeySelector ??= (TInner v) => v as TKey;
     keyComparer ??= EqualityComparer.forType<TKey>();
 
-    return GroupJoinIterable<T, TInner, TKey, TResult>(this, inner,
-        outerKeySelector, innerKeySelector, resultSelector, keyComparer);
+    return GroupJoinIterable<T, TInner, TKey, TResult>(
+      this,
+      inner,
+      outerKeySelector,
+      innerKeySelector,
+      resultSelector,
+      keyComparer,
+    );
   }
 }

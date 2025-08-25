@@ -1,5 +1,5 @@
-import '../utility/equality_comparer.dart';
-import '../utility/ordered.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/ordered.dart';
 
 extension OrderByDescendingExtension<T> on Iterable<T> {
   /// Sorts the iteration in descending (greatest-to-least) order.

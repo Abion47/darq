@@ -20,8 +20,10 @@ extension SingleWhereOrDefaultExtension<T> on Iterable<T> {
   ///
   ///       // Result: -1
   ///     }
-  T singleWhereOrDefault(bool Function(T element) condition,
-      {required T defaultValue}) {
+  T singleWhereOrDefault(
+    bool Function(T element) condition, {
+    required T defaultValue,
+  }) {
     final iter = iterator;
     if (!iter.moveNext()) return defaultValue;
 
@@ -34,7 +36,8 @@ extension SingleWhereOrDefaultExtension<T> on Iterable<T> {
           found = true;
         } else {
           throw StateError(
-              'The iterable has more than one element matching the condition.');
+            'The iterable has more than one element matching the condition.',
+          );
         }
       }
     } while (iter.moveNext());

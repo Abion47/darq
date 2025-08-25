@@ -94,8 +94,9 @@ class EqualityComparer<T> {
   /// If [useEquals] is true, [comparer] will use the default comparer behavior
   /// `(a, b) => a == b`. Otherwise, it will use [Comparable.compareTo] to
   /// determine equality, e.g. `(a, b) => a.compareTo(b) == 0`.
-  static EqualityComparer<T> of<T extends Comparable<T>>(
-      {bool useEquals = false}) {
+  static EqualityComparer<T> of<T extends Comparable<T>>({
+    bool useEquals = false,
+  }) {
     return EqualityComparer<T>(
       comparer: useEquals
           ? _getDefaultComparer<T>()
@@ -133,7 +134,7 @@ class EqualityComparer<T> {
   /// If no registered comparer can be found, this method returns null.
   static EqualityComparer<T>? tryForType<T>() {
     if (_registeredEqualityComparers.containsKey(T)) {
-      return _registeredEqualityComparers[T] as EqualityComparer<T>;
+      return _registeredEqualityComparers[T]! as EqualityComparer<T>;
     }
     return null;
   }
@@ -173,9 +174,11 @@ class EqualityComparer<T> {
   ///
   /// In either case, this method returns `true` if a comparer is already registered
   /// under type `T`, and `false` otherwise.
-  static bool registerEqualityComparer<T>(EqualityComparer<T> comparer,
-      {bool overwrite = false}) {
-    var typeExists = _registeredEqualityComparers.containsKey(T);
+  static bool registerEqualityComparer<T>(
+    EqualityComparer<T> comparer, {
+    bool overwrite = false,
+  }) {
+    final typeExists = _registeredEqualityComparers.containsKey(T);
     if (!typeExists || overwrite) _registeredEqualityComparers[T] = comparer;
     return typeExists;
   }
@@ -190,6 +193,6 @@ class EqualityComparer<T> {
   /// comparer until a comparer for `T` is provided again with a call to
   /// [EqualityComparer.registerEqualityComparer].
   static EqualityComparer<T> unregisterEqualityComparer<T>() {
-    return _registeredEqualityComparers.remove(T) as EqualityComparer<T>;
+    return _registeredEqualityComparers.remove(T)! as EqualityComparer<T>;
   }
 }

@@ -1,4 +1,4 @@
-import '../utility/equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension MinExtension<T> on Iterable<T> {
   /// Returns the minimum value in the iterable.

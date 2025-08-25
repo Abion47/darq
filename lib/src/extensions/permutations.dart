@@ -1,4 +1,4 @@
-import 'memoize.dart';
+import 'package:darq/src/extensions/memoize.dart';
 
 extension PermutationsExtension<T> on Iterable<T> {
   /// Returns an iterable that consists of iterables, where each iterable is

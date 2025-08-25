@@ -51,19 +51,20 @@ void main() {
       final list = [
         (1, 1.1, 'a', false),
         (2, 2.2, 'b', true),
-        (3, 3.3, 'c', false)
+        (3, 3.3, 'c', false),
       ];
       final dest = list.deconstruct();
 
       expect(
-          dest,
-          isA<
-              (
-                Iterable<int>,
-                Iterable<double>,
-                Iterable<String>,
-                Iterable<bool>
-              )>());
+        dest,
+        isA<
+            (
+              Iterable<int>,
+              Iterable<double>,
+              Iterable<String>,
+              Iterable<bool>
+            )>(),
+      );
 
       final (ints, doubles, strings, bools) = dest;
 
@@ -84,20 +85,21 @@ void main() {
       final list = [
         (1, 1.1, 'a', false, const Symbol('a')),
         (2, 2.2, 'b', true, const Symbol('b')),
-        (3, 3.3, 'c', false, const Symbol('c'))
+        (3, 3.3, 'c', false, const Symbol('c')),
       ];
       final dest = list.deconstruct();
 
       expect(
-          dest,
-          isA<
-              (
-                Iterable<int>,
-                Iterable<double>,
-                Iterable<String>,
-                Iterable<bool>,
-                Iterable<Symbol>,
-              )>());
+        dest,
+        isA<
+            (
+              Iterable<int>,
+              Iterable<double>,
+              Iterable<String>,
+              Iterable<bool>,
+              Iterable<Symbol>,
+            )>(),
+      );
 
       final (ints, doubles, strings, bools, symbols) = dest;
 
@@ -115,33 +117,35 @@ void main() {
 
       expect(symbols, isA<Iterable<Symbol>>());
       expect(
-          symbols,
-          orderedEquals([
-            const Symbol('a'),
-            const Symbol('b'),
-            const Symbol('c'),
-          ]));
+        symbols,
+        orderedEquals([
+          const Symbol('a'),
+          const Symbol('b'),
+          const Symbol('c'),
+        ]),
+      );
     });
 
     test("deconstruct6", () {
       final list = [
         (1, 1.1, 'a', false, const Symbol('a'), BigInt.zero),
         (2, 2.2, 'b', true, const Symbol('b'), BigInt.one),
-        (3, 3.3, 'c', false, const Symbol('c'), BigInt.two)
+        (3, 3.3, 'c', false, const Symbol('c'), BigInt.two),
       ];
       final dest = list.deconstruct();
 
       expect(
-          dest,
-          isA<
-              (
-                Iterable<int>,
-                Iterable<double>,
-                Iterable<String>,
-                Iterable<bool>,
-                Iterable<Symbol>,
-                Iterable<BigInt>,
-              )>());
+        dest,
+        isA<
+            (
+              Iterable<int>,
+              Iterable<double>,
+              Iterable<String>,
+              Iterable<bool>,
+              Iterable<Symbol>,
+              Iterable<BigInt>,
+            )>(),
+      );
 
       final (ints, doubles, strings, bools, symbols, bigints) = dest;
 
@@ -159,12 +163,13 @@ void main() {
 
       expect(symbols, isA<Iterable<Symbol>>());
       expect(
-          symbols,
-          orderedEquals([
-            const Symbol('a'),
-            const Symbol('b'),
-            const Symbol('c'),
-          ]));
+        symbols,
+        orderedEquals([
+          const Symbol('a'),
+          const Symbol('b'),
+          const Symbol('c'),
+        ]),
+      );
 
       expect(bigints, isA<Iterable<BigInt>>());
       expect(bigints, orderedEquals([BigInt.zero, BigInt.one, BigInt.two]));
@@ -174,22 +179,23 @@ void main() {
       final list = [
         (1, 1.1, 'a', false, const Symbol('a'), BigInt.zero, const Tuple1(0)),
         (2, 2.2, 'b', true, const Symbol('b'), BigInt.one, const Tuple1(1)),
-        (3, 3.3, 'c', false, const Symbol('c'), BigInt.two, const Tuple1(2))
+        (3, 3.3, 'c', false, const Symbol('c'), BigInt.two, const Tuple1(2)),
       ];
       final dest = list.deconstruct();
 
       expect(
-          dest,
-          isA<
-              (
-                Iterable<int>,
-                Iterable<double>,
-                Iterable<String>,
-                Iterable<bool>,
-                Iterable<Symbol>,
-                Iterable<BigInt>,
-                Iterable<Tuple1<int>>,
-              )>());
+        dest,
+        isA<
+            (
+              Iterable<int>,
+              Iterable<double>,
+              Iterable<String>,
+              Iterable<bool>,
+              Iterable<Symbol>,
+              Iterable<BigInt>,
+              Iterable<Tuple1<int>>,
+            )>(),
+      );
 
       final (ints, doubles, strings, bools, symbols, bigints, tuples) = dest;
 
@@ -207,24 +213,26 @@ void main() {
 
       expect(symbols, isA<Iterable<Symbol>>());
       expect(
-          symbols,
-          orderedEquals([
-            const Symbol('a'),
-            const Symbol('b'),
-            const Symbol('c'),
-          ]));
+        symbols,
+        orderedEquals([
+          const Symbol('a'),
+          const Symbol('b'),
+          const Symbol('c'),
+        ]),
+      );
 
       expect(bigints, isA<Iterable<BigInt>>());
       expect(bigints, orderedEquals([BigInt.zero, BigInt.one, BigInt.two]));
 
       expect(tuples, isA<Iterable<Tuple1<int>>>());
       expect(
-          tuples,
-          orderedEquals([
-            const Tuple1(0),
-            const Tuple1(1),
-            const Tuple1(2),
-          ]));
+        tuples,
+        orderedEquals([
+          const Tuple1(0),
+          const Tuple1(1),
+          const Tuple1(2),
+        ]),
+      );
     });
 
     test("deconstruct8", () {
@@ -258,23 +266,24 @@ void main() {
           BigInt.two,
           const Tuple1(2),
           const <int>[2]
-        )
+        ),
       ];
       final dest = list.deconstruct();
 
       expect(
-          dest,
-          isA<
-              (
-                Iterable<int>,
-                Iterable<double>,
-                Iterable<String>,
-                Iterable<bool>,
-                Iterable<Symbol>,
-                Iterable<BigInt>,
-                Iterable<Tuple1<int>>,
-                Iterable<List<int>>,
-              )>());
+        dest,
+        isA<
+            (
+              Iterable<int>,
+              Iterable<double>,
+              Iterable<String>,
+              Iterable<bool>,
+              Iterable<Symbol>,
+              Iterable<BigInt>,
+              Iterable<Tuple1<int>>,
+              Iterable<List<int>>,
+            )>(),
+      );
 
       final (ints, doubles, strings, bools, symbols, bigints, tuples, lists) =
           dest;
@@ -293,33 +302,36 @@ void main() {
 
       expect(symbols, isA<Iterable<Symbol>>());
       expect(
-          symbols,
-          orderedEquals([
-            const Symbol('a'),
-            const Symbol('b'),
-            const Symbol('c'),
-          ]));
+        symbols,
+        orderedEquals([
+          const Symbol('a'),
+          const Symbol('b'),
+          const Symbol('c'),
+        ]),
+      );
 
       expect(bigints, isA<Iterable<BigInt>>());
       expect(bigints, orderedEquals([BigInt.zero, BigInt.one, BigInt.two]));
 
       expect(tuples, isA<Iterable<Tuple1<int>>>());
       expect(
-          tuples,
-          orderedEquals([
-            const Tuple1(0),
-            const Tuple1(1),
-            const Tuple1(2),
-          ]));
+        tuples,
+        orderedEquals([
+          const Tuple1(0),
+          const Tuple1(1),
+          const Tuple1(2),
+        ]),
+      );
 
       expect(lists, isA<Iterable<List<int>>>());
       expect(
-          lists,
-          orderedEquals([
-            const [0],
-            const [1],
-            const [2],
-          ]));
+        lists,
+        orderedEquals([
+          const [0],
+          const [1],
+          const [2],
+        ]),
+      );
     });
 
     test("deconstruct9", () {
@@ -356,24 +368,25 @@ void main() {
           const Tuple1(2),
           const <int>[2],
           const <int>{2},
-        )
+        ),
       ];
       final dest = list.deconstruct();
 
       expect(
-          dest,
-          isA<
-              (
-                Iterable<int>,
-                Iterable<double>,
-                Iterable<String>,
-                Iterable<bool>,
-                Iterable<Symbol>,
-                Iterable<BigInt>,
-                Iterable<Tuple1<int>>,
-                Iterable<List<int>>,
-                Iterable<Set<int>>,
-              )>());
+        dest,
+        isA<
+            (
+              Iterable<int>,
+              Iterable<double>,
+              Iterable<String>,
+              Iterable<bool>,
+              Iterable<Symbol>,
+              Iterable<BigInt>,
+              Iterable<Tuple1<int>>,
+              Iterable<List<int>>,
+              Iterable<Set<int>>,
+            )>(),
+      );
 
       final (
         ints,
@@ -401,42 +414,46 @@ void main() {
 
       expect(symbols, isA<Iterable<Symbol>>());
       expect(
-          symbols,
-          orderedEquals([
-            const Symbol('a'),
-            const Symbol('b'),
-            const Symbol('c'),
-          ]));
+        symbols,
+        orderedEquals([
+          const Symbol('a'),
+          const Symbol('b'),
+          const Symbol('c'),
+        ]),
+      );
 
       expect(bigints, isA<Iterable<BigInt>>());
       expect(bigints, orderedEquals([BigInt.zero, BigInt.one, BigInt.two]));
 
       expect(tuples, isA<Iterable<Tuple1<int>>>());
       expect(
-          tuples,
-          orderedEquals([
-            const Tuple1(0),
-            const Tuple1(1),
-            const Tuple1(2),
-          ]));
+        tuples,
+        orderedEquals([
+          const Tuple1(0),
+          const Tuple1(1),
+          const Tuple1(2),
+        ]),
+      );
 
       expect(lists, isA<Iterable<List<int>>>());
       expect(
-          lists,
-          orderedEquals([
-            const [0],
-            const [1],
-            const [2],
-          ]));
+        lists,
+        orderedEquals([
+          const [0],
+          const [1],
+          const [2],
+        ]),
+      );
 
       expect(sets, isA<Iterable<Set<int>>>());
       expect(
-          sets,
-          orderedEquals([
-            const {0},
-            const {1},
-            const {2},
-          ]));
+        sets,
+        orderedEquals([
+          const {0},
+          const {1},
+          const {2},
+        ]),
+      );
     });
   });
 }

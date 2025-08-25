@@ -16,12 +16,20 @@ extension ReplaceRangeExtension<T> on Iterable<T> {
     required int count,
   }) sync* {
     if (start < 0) {
-      throw RangeError.index(start, this, 'start',
-          'The value of "start" must be greater than or equal to zero.');
+      throw RangeError.index(
+        start,
+        this,
+        'start',
+        'The value of "start" must be greater than or equal to zero.',
+      );
     }
     if (count < 0) {
-      throw RangeError.index(count, this, 'count',
-          'The value of "count" must be greater than or equal to zero.');
+      throw RangeError.index(
+        count,
+        this,
+        'count',
+        'The value of "count" must be greater than or equal to zero.',
+      );
     }
 
     final iterator = this.iterator;

@@ -13,9 +13,10 @@ extension SelectExtension<T> on Iterable<T> {
   ///       // Result: ['0_a', '1_b', '2_c', '3_d']
   ///     }
   Iterable<TResult> select<TResult>(
-      TResult Function(T element, int index) selector) sync* {
+    TResult Function(T element, int index) selector,
+  ) sync* {
     var index = 0;
-    for (var v in this) {
+    for (final v in this) {
       yield selector(v, index++);
     }
   }

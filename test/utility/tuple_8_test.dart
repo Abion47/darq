@@ -3,37 +3,38 @@ import 'package:test/test.dart';
 
 void main() {
   group('tuple8', () {
-    final reference = Tuple8(
+    const reference = Tuple8(
       0,
       0.1,
       'a',
       false,
-      const [],
-      const <dynamic>{},
-      const {},
-      const Symbol('empty'),
+      [],
+      <dynamic>{},
+      {},
+      Symbol('empty'),
     );
 
     void testTuple(Tuple tuple) {
       expect(
-          tuple,
-          isA<
-              Tuple8<int, double, String, bool, List<dynamic>, Set<dynamic>,
-                  Map<dynamic, dynamic>, Symbol>>());
+        tuple,
+        isA<
+            Tuple8<int, double, String, bool, List<dynamic>, Set<dynamic>,
+                Map<dynamic, dynamic>, Symbol>>(),
+      );
       expect(tuple, reference);
     }
 
     test('construction', () {
       // From Constructor
-      final constructed = Tuple8(
+      const constructed = Tuple8(
         0,
         0.1,
         'a',
         false,
-        const [],
-        const <dynamic>{},
-        const {},
-        const Symbol('empty'),
+        [],
+        <dynamic>{},
+        {},
+        Symbol('empty'),
       );
       testTuple(constructed);
 
@@ -47,7 +48,7 @@ void main() {
         const [],
         const <dynamic>{},
         const {},
-        const Symbol('empty')
+        const Symbol('empty'),
       ]);
       testTuple(fromList);
 
@@ -74,16 +75,18 @@ void main() {
 
       // From record
       final fromRecord = Tuple8<int, double, String, bool, List<dynamic>,
-          Set<dynamic>, Map<dynamic, dynamic>, Symbol>.fromRecord((
-        0,
-        0.1,
-        'a',
-        false,
-        const [],
-        const <dynamic>{},
-        const {},
-        const Symbol('empty'),
-      ));
+          Set<dynamic>, Map<dynamic, dynamic>, Symbol>.fromRecord(
+        (
+          0,
+          0.1,
+          'a',
+          false,
+          const [],
+          const <dynamic>{},
+          const {},
+          const Symbol('empty'),
+        ),
+      );
       testTuple(fromRecord);
     });
 
@@ -137,26 +140,30 @@ void main() {
 
     test('casting', () {
       expect(
-          reference,
-          isA<
-              Tuple8<int, double, String, bool, List<dynamic>, Set<dynamic>,
-                  Map<dynamic, dynamic>, Symbol>>());
+        reference,
+        isA<
+            Tuple8<int, double, String, bool, List<dynamic>, Set<dynamic>,
+                Map<dynamic, dynamic>, Symbol>>(),
+      );
       expect(
-          reference.asType<num, double, String, bool, List<dynamic>,
-              Set<dynamic>, Map<dynamic, dynamic>, Symbol>(),
-          isA<
-              Tuple8<num, double, String, bool, List<dynamic>, Set<dynamic>,
-                  Map<dynamic, dynamic>, Symbol>>());
+        reference.asType<num, double, String, bool, List<dynamic>, Set<dynamic>,
+            Map<dynamic, dynamic>, Symbol>(),
+        isA<
+            Tuple8<num, double, String, bool, List<dynamic>, Set<dynamic>,
+                Map<dynamic, dynamic>, Symbol>>(),
+      );
       expect(
-          reference.asDynamic(),
-          isA<
-              Tuple8<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
-                  dynamic, dynamic>>());
+        reference.asDynamic(),
+        isA<
+            Tuple8<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
+                dynamic, dynamic>>(),
+      );
 
       expect(
-          () => reference.asType<double, double, double, double, double, double,
-              double, double>(),
-          throwsA(isA<StateError>()));
+        () => reference.asType<double, double, double, double, double, double,
+            double, double>(),
+        throwsA(isA<StateError>()),
+      );
     });
 
     test('cloning', () {
@@ -173,20 +180,24 @@ void main() {
       expect(copy1.item7, equals(const Symbol('empty')));
 
       // copyWithout
-      final copy2 = reference.copyWithout(indices: [
-        true,
-        false,
-        true,
-        false,
-        true,
-        false,
-        false,
-        false,
-      ]) as Tuple3;
+      final copy2 = reference.copyWithout(
+        indices: [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+        ],
+      ) as Tuple3;
 
       expect(copy2, isA<Tuple3<dynamic, dynamic, dynamic>>());
-      expect(copy2.asType<int, String, List<dynamic>>(),
-          isA<Tuple3<int, String, List<dynamic>>>());
+      expect(
+        copy2.asType<int, String, List<dynamic>>(),
+        isA<Tuple3<int, String, List<dynamic>>>(),
+      );
       expect(copy2.item0, isA<int>());
       expect(copy2.item1, isA<String>());
       expect(copy2.item2, isA<List<dynamic>>());
@@ -210,18 +221,19 @@ void main() {
       final record = reference.toRecord();
 
       expect(
-          record,
-          isA<
-              (
-                int,
-                double,
-                String,
-                bool,
-                List<dynamic>,
-                Set<dynamic>,
-                Map<dynamic, dynamic>,
-                Symbol,
-              )>());
+        record,
+        isA<
+            (
+              int,
+              double,
+              String,
+              bool,
+              List<dynamic>,
+              Set<dynamic>,
+              Map<dynamic, dynamic>,
+              Symbol,
+            )>(),
+      );
       expect(record.$1, 0);
       expect(record.$2, 0.1);
       expect(record.$3, 'a');
@@ -247,25 +259,25 @@ void main() {
     });
 
     test('comparison', () {
-      final otherA = Tuple8(
+      const otherA = Tuple8(
         0,
         0.1,
         'a',
         false,
-        const [],
-        const <dynamic>{},
-        const {},
-        const Symbol('empty'),
+        [],
+        <dynamic>{},
+        {},
+        Symbol('empty'),
       );
-      final otherB = Tuple8(
+      const otherB = Tuple8(
         10,
         0.1,
         'a',
         false,
-        const [],
-        const <dynamic>{},
-        const {},
-        const Symbol('empty'),
+        [],
+        <dynamic>{},
+        {},
+        Symbol('empty'),
       );
 
       expect(reference == otherA, isTrue);
@@ -280,8 +292,10 @@ void main() {
     });
 
     test('toString', () {
-      expect(reference.toString(),
-          '(0, 0.1, a, false, [], {}, {}, Symbol("empty"))');
+      expect(
+        reference.toString(),
+        '(0, 0.1, a, false, [], {}, {}, Symbol("empty"))',
+      );
     });
   });
 }

@@ -22,7 +22,7 @@ extension TrySingleOrDefaultExtension<T> on Iterable<T> {
     final iter = iterator;
     if (!iter.moveNext()) return defaultValue;
 
-    var val = iter.current;
+    final val = iter.current;
     if (iter.moveNext()) {
       return defaultValue;
     }

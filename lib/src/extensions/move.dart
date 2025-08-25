@@ -12,29 +12,41 @@ extension MoveExtension<T> on Iterable<T> {
   ///     }
   Iterable<T> move(int from, int count, int to) sync* {
     if (from < 0) {
-      throw RangeError.index(from, this, 'from',
-          'The value of "from" must be greater than or equal to zero.');
+      throw RangeError.index(
+        from,
+        this,
+        'from',
+        'The value of "from" must be greater than or equal to zero.',
+      );
     }
     if (count < 0) {
-      throw RangeError.index(count, this, 'count',
-          'The value of "count" must be greater than or equal to zero.');
+      throw RangeError.index(
+        count,
+        this,
+        'count',
+        'The value of "count" must be greater than or equal to zero.',
+      );
     }
     if (to < 0) {
-      throw RangeError.index(to, this, 'to',
-          'The value of "to" must be greater than or equal to zero.');
+      throw RangeError.index(
+        to,
+        this,
+        'to',
+        'The value of "to" must be greater than or equal to zero.',
+      );
     }
 
     if (from == to || count == 0) {
       yield* this;
     }
 
-    Iterable<T> _innerLoop(
+    Iterable<T> innerLoop(
       int startIndex,
       int bufferSize,
       int yieldIndex,
     ) sync* {
       var hasMore = true;
-      var e = iterator;
+      final e = iterator;
 
       bool moveNext() => hasMore && (hasMore = e.moveNext());
 
@@ -42,7 +54,7 @@ extension MoveExtension<T> on Iterable<T> {
         yield e.current;
       }
 
-      var buffer = List<T?>.filled(bufferSize, null);
+      final buffer = List<T?>.filled(bufferSize, null);
       var length = 0;
 
       for (; length < bufferSize && moveNext(); length++) {
@@ -67,7 +79,7 @@ extension MoveExtension<T> on Iterable<T> {
     }
 
     yield* to < from
-        ? _innerLoop(to, from - to, count)
-        : _innerLoop(from, count, to - from);
+        ? innerLoop(to, from - to, count)
+        : innerLoop(from, count, to - from);
   }
 }

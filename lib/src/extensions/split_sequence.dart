@@ -1,4 +1,4 @@
-import '../utility/equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension SplitSequenceExtension<T> on Iterable<T> {
   /// Splits the is iterable into multiple iterables on elements that match
@@ -21,7 +21,7 @@ extension SplitSequenceExtension<T> on Iterable<T> {
 
     comparer ??= EqualityComparer.forType<T>().compare;
 
-    for (var o in this) {
+    for (final o in this) {
       if (comparer(separatorList[index], o)) {
         index++;
 

@@ -185,7 +185,16 @@ extension PrependExtension<T> on Iterable<T> {
   ///       // Result: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
   ///     }
   Iterable<T> prepend9(
-      T v1, T v2, T v3, T v4, T v5, T v6, T v7, T v8, T v9) sync* {
+    T v1,
+    T v2,
+    T v3,
+    T v4,
+    T v5,
+    T v6,
+    T v7,
+    T v8,
+    T v9,
+  ) sync* {
     yield v1;
     yield v2;
     yield v3;

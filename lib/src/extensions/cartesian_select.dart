@@ -10,8 +10,8 @@ extension CartesianSelectExtension<T> on Iterable<T> {
     Iterable<T2> other,
     TResult Function(T element, T2 otherElement) selector,
   ) sync* {
-    for (var a in this) {
-      for (var b in other) {
+    for (final a in this) {
+      for (final b in other) {
         yield selector(a, b);
       }
     }
@@ -30,9 +30,9 @@ extension CartesianSelectExtension<T> on Iterable<T> {
     Iterable<T3> o3,
     TResult Function(T element, T2 o2Element, T3 o3Element) selector,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
           yield selector(a, b, c);
         }
       }
@@ -54,10 +54,10 @@ extension CartesianSelectExtension<T> on Iterable<T> {
     TResult Function(T element, T2 o2Element, T3 o3Element, T4 o4Element)
         selector,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
             yield selector(a, b, c, d);
           }
         }
@@ -79,14 +79,18 @@ extension CartesianSelectExtension<T> on Iterable<T> {
     Iterable<T4> o4,
     Iterable<T5> o5,
     TResult Function(
-            T element, T2 o2Element, T3 o3Element, T4 o4Element, T5 o5Element)
-        selector,
+      T element,
+      T2 o2Element,
+      T3 o3Element,
+      T4 o4Element,
+      T5 o5Element,
+    ) selector,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
               yield selector(a, b, c, d, e);
             }
           }
@@ -109,16 +113,21 @@ extension CartesianSelectExtension<T> on Iterable<T> {
     Iterable<T4> o4,
     Iterable<T5> o5,
     Iterable<T6> o6,
-    TResult Function(T element, T2 o2Element, T3 o3Element, T4 o4Element,
-            T5 o5Element, T6 o6Element)
-        selector,
+    TResult Function(
+      T element,
+      T2 o2Element,
+      T3 o3Element,
+      T4 o4Element,
+      T5 o5Element,
+      T6 o6Element,
+    ) selector,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
-              for (var f in o6) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
+              for (final f in o6) {
                 yield selector(a, b, c, d, e, f);
               }
             }
@@ -143,17 +152,23 @@ extension CartesianSelectExtension<T> on Iterable<T> {
     Iterable<T5> o5,
     Iterable<T6> o6,
     Iterable<T7> o7,
-    TResult Function(T element, T2 o2Element, T3 o3Element, T4 o4Element,
-            T5 o5Element, T6 o6Element, T7 o7Element)
-        selector,
+    TResult Function(
+      T element,
+      T2 o2Element,
+      T3 o3Element,
+      T4 o4Element,
+      T5 o5Element,
+      T6 o6Element,
+      T7 o7Element,
+    ) selector,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
-              for (var f in o6) {
-                for (var g in o7) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
+              for (final f in o6) {
+                for (final g in o7) {
                   yield selector(a, b, c, d, e, f, g);
                 }
               }
@@ -180,18 +195,25 @@ extension CartesianSelectExtension<T> on Iterable<T> {
     Iterable<T6> o6,
     Iterable<T7> o7,
     Iterable<T8> o8,
-    TResult Function(T element, T2 o2Element, T3 o3Element, T4 o4Element,
-            T5 o5Element, T6 o6Element, T7 o7Element, T8 o8Element)
-        selector,
+    TResult Function(
+      T element,
+      T2 o2Element,
+      T3 o3Element,
+      T4 o4Element,
+      T5 o5Element,
+      T6 o6Element,
+      T7 o7Element,
+      T8 o8Element,
+    ) selector,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
-              for (var f in o6) {
-                for (var g in o7) {
-                  for (var h in o8) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
+              for (final f in o6) {
+                for (final g in o7) {
+                  for (final h in o8) {
                     yield selector(a, b, c, d, e, f, g, h);
                   }
                 }
@@ -221,26 +243,26 @@ extension CartesianSelectExtension<T> on Iterable<T> {
     Iterable<T8> o8,
     Iterable<T9> o9,
     TResult Function(
-            T element,
-            T2 o2Element,
-            T3 o3Element,
-            T4 o4Element,
-            T5 o5Element,
-            T6 o6Element,
-            T7 o7Element,
-            T8 o8Element,
-            T9 o9Element)
-        selector,
+      T element,
+      T2 o2Element,
+      T3 o3Element,
+      T4 o4Element,
+      T5 o5Element,
+      T6 o6Element,
+      T7 o7Element,
+      T8 o8Element,
+      T9 o9Element,
+    ) selector,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
-              for (var f in o6) {
-                for (var g in o7) {
-                  for (var h in o8) {
-                    for (var i in o9) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
+              for (final f in o6) {
+                for (final g in o7) {
+                  for (final h in o8) {
+                    for (final i in o9) {
                       yield selector(a, b, c, d, e, f, g, h, i);
                     }
                   }

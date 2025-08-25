@@ -36,7 +36,9 @@
 * Corrected a bunch of methods throwing `StateError` when an `UnsupportedError` would be more idiomatic.
 * Fixed bugs in the implementation of `excludeAt`. (#17)
 * Added a default `EqualityComparer` for `bool` for the sake of convenience and completeness. (#18)
+* Removed simplistic `hashCode` implementation in Tuples in favor of a `Object.hashAll` approach.
 * Added a bunch of additional tests to improve coverage.
+* Switched linting rules to use the `lint` package instead of the `lints` package.
 
 ## [2.0.0]
 * Updated for Dart 3 support

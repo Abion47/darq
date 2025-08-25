@@ -1,5 +1,5 @@
-import '../utility/equality_comparer.dart';
-import '../utility/grouping.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/grouping.dart';
 
 extension GroupByValueExtension<T> on Iterable<T> {
   /// Groups the elements in the iterable by a key and maps the elements to
@@ -65,6 +65,10 @@ extension GroupByValueExtension<T> on Iterable<T> {
     keyComparer ??= EqualityComparer.forType<TKey>();
 
     return GroupByValueIterable<T, TKey, TValue>(
-        this, keySelector, valueSelector, keyComparer);
+      this,
+      keySelector,
+      valueSelector,
+      keyComparer,
+    );
   }
 }

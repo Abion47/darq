@@ -1,23 +1,21 @@
-import 'package:test/test.dart';
 import 'package:darq/darq.dart';
+import 'package:test/test.dart';
 
 void main() {
   group('interleaveValue', () {
     test('Interleave a list with a value', () {
-      var list = [0, 1, 2];
-      var value = 5;
-      var result = list.interleaveValue(value);
+      final list = [0, 1, 2];
+      final result = list.interleaveValue(5);
       expect(result, orderedEquals(<int>[0, 5, 1, 5, 2]));
     });
 
     test('Interleave short lists', () {
-      var list = [0];
-      var value = 5;
-      var result = list.interleaveValue(value);
+      final list = [0];
+      final result = list.interleaveValue(5);
       expect(result, orderedEquals(<int>[0]));
 
-      var list2 = [];
-      var result2 = list2.interleaveValue(value);
+      final list2 = [];
+      final result2 = list2.interleaveValue(5);
       expect(result2, orderedEquals(<int>[]));
     });
   });

@@ -37,7 +37,8 @@ class _RandomizableIterator<T> implements Iterator<T> {
       return _current;
     }
     throw StateError(
-        '`moveNext` must be called before `current` can be accessed');
+      '`moveNext` must be called before `current` can be accessed',
+    );
   }
 
   void initialize() {
@@ -45,11 +46,11 @@ class _RandomizableIterator<T> implements Iterator<T> {
     final random = _iterable.random ?? Random();
 
     var w = _buffer.length;
-    var g = w - 1;
+    final g = w - 1;
 
     for (var m = 0; m < _buffer.length; ++m) {
-      var k = g - random.nextInt(w);
-      var tmp = _buffer[k];
+      final k = g - random.nextInt(w);
+      final tmp = _buffer[k];
       _buffer[k] = _buffer[m];
       _buffer[m] = tmp;
       w--;

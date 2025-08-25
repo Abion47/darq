@@ -26,7 +26,8 @@ extension AverageExtension<T> on Iterable<T> {
         selectorImpl = (n) => n as num;
       } else {
         throw ArgumentError(
-            "If T isn't a subtype of num, selector must not be null.");
+          "If T isn't a subtype of num, selector must not be null.",
+        );
       }
     }
 

@@ -23,7 +23,7 @@ extension ToHashMapExtension<T> on Iterable<T> {
     MapEntry<TKey, TValue> Function(T element) entrySelector, {
     bool modifiable = true,
   }) {
-    final map = HashMap.fromEntries([for (var o in this) entrySelector(o)]);
+    final map = HashMap.fromEntries([for (final o in this) entrySelector(o)]);
     if (modifiable) return map;
     return UnmodifiableMapView(map);
   }

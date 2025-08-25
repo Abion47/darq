@@ -110,10 +110,10 @@ void main() {
     });
 
     test('Custom comparable type', () {
-      final a = CustomComparable(1);
-      final b = CustomComparable(2);
+      const a = CustomComparable(1);
+      const b = CustomComparable(2);
 
-      final comparer = EqualityComparer.of<CustomComparable>(useEquals: false);
+      final comparer = EqualityComparer.of<CustomComparable>();
 
       expect(comparer.compare(a, b), false);
       expect(comparer.sort(a, b), -1);
@@ -132,7 +132,7 @@ void main() {
             left['name'] == right['name'],
         hasher: (Map<String, Object> obj) => obj.hashCode,
         sorter: (Map<String, Object> left, Map<String, Object> right) =>
-            (left['name'] as String).compareTo(right['name'] as String),
+            (left['name']! as String).compareTo(right['name']! as String),
       );
 
       final result = list.orderBy((e) => e, keyComparer: comparer);
@@ -171,9 +171,9 @@ void main() {
       EqualityComparer.registerEqualityComparer(comparer);
 
       final list = [
-        CustomComparable(3),
-        CustomComparable(1),
-        CustomComparable(2)
+        const CustomComparable(3),
+        const CustomComparable(1),
+        const CustomComparable(2),
       ];
 
       final result = list.orderBy((a) => a.value % 2).toList();

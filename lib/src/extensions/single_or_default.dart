@@ -23,7 +23,7 @@ extension SingleOrDefaultExtension<T> on Iterable<T> {
     final iter = iterator;
     if (!iter.moveNext()) return defaultValue;
 
-    var val = iter.current;
+    final val = iter.current;
     if (iter.moveNext()) {
       throw StateError('The iterable has more than one element.');
     }

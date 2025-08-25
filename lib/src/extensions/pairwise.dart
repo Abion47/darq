@@ -1,4 +1,4 @@
-import '../utility/tuple.dart';
+import 'package:darq/src/utility/tuple.dart';
 
 extension PairwiseExtension<T> on Iterable<T> {
   /// Returns an iterable that pairs every element with the element before it.
@@ -20,7 +20,8 @@ extension PairwiseExtension<T> on Iterable<T> {
 
     if (!iterator.moveNext()) {
       throw StateError(
-          'Cannot perform pairwise on an iterable with only one element.');
+        'Cannot perform pairwise on an iterable with only one element.',
+      );
     }
 
     do {

@@ -39,7 +39,8 @@ extension SumExtension<T> on Iterable<T> {
         total = T == int ? 0 : 0.0;
       } else {
         throw ArgumentError(
-            "If T isn't a subtype of num, selector must not be null.");
+          "If T isn't a subtype of num, selector must not be null.",
+        );
       }
     }
 

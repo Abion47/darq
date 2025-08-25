@@ -8,7 +8,7 @@ void main() {
       final result = list.concatAll([
         [3],
         [4],
-        [5]
+        [5],
       ]);
       expect(result, orderedEquals(<int>[0, 1, 2, 3, 4, 5]));
     });

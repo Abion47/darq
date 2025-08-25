@@ -21,20 +21,20 @@ void main() {
       expect(results, [
         {
           'id': 0,
-          'values': [0, 0, 0, 0, 0]
+          'values': [0, 0, 0, 0, 0],
         },
         {
           'id': 1,
-          'values': [1, 1, 1, 1, 1]
+          'values': [1, 1, 1, 1, 1],
         },
       ]);
     });
 
     test('Group on class members', () {
-      final travis = Person('Travis');
-      final terry = Person('Terry');
-      final charlotte = Person('Charlotte');
-      final benny = Person('Benny');
+      const travis = Person('Travis');
+      const terry = Person('Terry');
+      const charlotte = Person('Charlotte');
+      const benny = Person('Benny');
 
       final people = [travis, terry, charlotte, benny];
 
@@ -49,7 +49,7 @@ void main() {
         pets,
         (person, pets) => <String, dynamic>{
           'ownerName': person.name,
-          'pets': pets.select((pet, i) => pet.name)
+          'pets': pets.select((pet, i) => pet.name),
         },
         outerKeySelector: (person) => person.name,
         innerKeySelector: (pet) => pet.owner.name,
@@ -58,15 +58,15 @@ void main() {
       expect(result, [
         {
           'ownerName': 'Travis',
-          'pets': ['Daisy']
+          'pets': ['Daisy'],
         },
         {
           'ownerName': 'Terry',
-          'pets': ['Barley', 'Boots']
+          'pets': ['Barley', 'Boots'],
         },
         {
           'ownerName': 'Charlotte',
-          'pets': ['Whiskers']
+          'pets': ['Whiskers'],
         },
         {
           'ownerName': 'Benny',
@@ -76,10 +76,10 @@ void main() {
     });
 
     test('Group on class members with custom EqualityComparer', () {
-      final travis = Person('Travis');
-      final terry = Person('Terry');
-      final charlotte = Person('Charlotte');
-      final benny = Person('Benny');
+      const travis = Person('Travis');
+      const terry = Person('Terry');
+      const charlotte = Person('Charlotte');
+      const benny = Person('Benny');
 
       final people = [travis, terry, charlotte, benny];
 
@@ -107,15 +107,15 @@ void main() {
       expect(result2, [
         {
           'ownerName': 'Travis',
-          'pets': ['Barley', 'Boots', 'Daisy']
+          'pets': ['Barley', 'Boots', 'Daisy'],
         },
         {
           'ownerName': 'Terry',
-          'pets': ['Barley', 'Boots', 'Daisy']
+          'pets': ['Barley', 'Boots', 'Daisy'],
         },
         {
           'ownerName': 'Charlotte',
-          'pets': ['Whiskers']
+          'pets': ['Whiskers'],
         },
         {'ownerName': 'Benny', 'pets': <String>[]},
       ]);

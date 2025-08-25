@@ -11,7 +11,7 @@ extension SplitWhereExtension<T> on Iterable<T> {
   }) sync* {
     var buffer = <T>[];
 
-    for (var o in this) {
+    for (final o in this) {
       if (predicate(o)) {
         yield List.unmodifiable(buffer);
         if (keepSeparator) yield [o];

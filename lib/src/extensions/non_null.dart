@@ -4,7 +4,7 @@ extension NonNullExtension<T> on Iterable<T?> {
   /// If this iterable doesn't contain any null values, the
   /// iterable will be unaffected.
   Iterable<T> nonNull() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o != null) {
         yield o;
       }

@@ -1,4 +1,4 @@
-import 'reverse.dart';
+import 'package:darq/src/extensions/reverse.dart';
 
 extension TryAggregateRightExtension<T> on Iterable<T> {
   /// Aggregates the iterable into a single value in a right-associative manner.
@@ -31,7 +31,7 @@ extension TryAggregateRightExtension<T> on Iterable<T> {
     T Function(T aggregate, T element) aggregator, {
     T? defaultValue,
   }) {
-    var reversed = reverse().iterator;
+    final reversed = reverse().iterator;
     if (!reversed.moveNext()) {
       return defaultValue;
     }

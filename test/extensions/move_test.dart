@@ -1,5 +1,5 @@
-import 'package:test/test.dart';
 import 'package:darq/darq.dart';
+import 'package:test/test.dart';
 
 void main() {
   group('move', () {

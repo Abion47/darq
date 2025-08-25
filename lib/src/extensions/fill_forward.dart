@@ -18,7 +18,8 @@ extension FillForwardExtension<T> on Iterable<T?> {
       nullCount++;
       if (!iterator.moveNext()) {
         throw StateError(
-            'Cannot perform fillForward on an iterable that contains only null values.');
+          'Cannot perform fillForward on an iterable that contains only null values.',
+        );
       }
     }
 

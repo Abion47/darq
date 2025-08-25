@@ -22,14 +22,16 @@ void main() {
 
     test('int list to stream with delay', () {
       final input = [1, 2, 3, 4, 5];
-      final result = input.toStream(delay: Duration(milliseconds: 100));
+      final result = input.toStream(delay: const Duration(milliseconds: 100));
       expect(result, emitsInOrder(<int>[1, 2, 3, 4, 5]));
     });
 
     test('int list to stream with delay (broadcast)', () {
       final input = [1, 2, 3, 4, 5];
-      final result =
-          input.toStream(delay: Duration(milliseconds: 100), isBroadcast: true);
+      final result = input.toStream(
+        delay: const Duration(milliseconds: 100),
+        isBroadcast: true,
+      );
 
       final listener1 = result.map((i) => i);
       final listener2 = result.map((i) => i * 2);

@@ -27,12 +27,12 @@ extension LagExtension<T> on Iterable<T> {
     required T defaultValue,
   }) sync* {
     final queue = Queue<T>();
-    offset = offset < 0 ? -offset : offset;
+    final offset0 = offset < 0 ? -offset : offset;
     var index = 0;
 
-    for (var o in this) {
+    for (final o in this) {
       queue.add(o);
-      if (index >= offset) {
+      if (index >= offset0) {
         yield [o, queue.removeFirst()];
       } else {
         yield [o, defaultValue];

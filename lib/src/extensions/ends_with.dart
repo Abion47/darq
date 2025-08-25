@@ -1,7 +1,7 @@
-import '../utility/equality_comparer.dart';
-import 'count.dart';
-import 'sequence_equals.dart';
-import 'take_last.dart';
+import 'package:darq/src/extensions/count.dart';
+import 'package:darq/src/extensions/sequence_equals.dart';
+import 'package:darq/src/extensions/take_last.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension EndsWithExtension<T> on Iterable<T> {
   /// Returns true if this iterable ends with the same elements that are in

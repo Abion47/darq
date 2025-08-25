@@ -2,7 +2,7 @@ abstract class Tuple extends Iterable<dynamic> {
   const Tuple();
 
   /// Utility method for creating a [Tuple0].
-  static Tuple t0() => Tuple0();
+  static Tuple t0() => const Tuple0();
 
   /// Utility method for creating a [Tuple1].
   static Tuple1<T> t1<T>(T a) => Tuple1<T>(a);
@@ -123,14 +123,15 @@ abstract class Tuple extends Iterable<dynamic> {
         5 => Tuple5<dynamic, dynamic, dynamic, dynamic, dynamic>.fromJson(map),
         6 =>
           Tuple6<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>.fromJson(
-              map),
+            map,
+          ),
         7 => Tuple7<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
             dynamic>.fromJson(map),
         8 => Tuple8<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
             dynamic, dynamic>.fromJson(map),
         9 => Tuple9<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
             dynamic, dynamic, dynamic>.fromJson(map),
-        _ => throw StateError('Unknown error, this shouldn\'t happen')
+        _ => throw StateError("Unknown error, this shouldn't happen")
       };
     }
     if (map.containsKey('item8')) {
@@ -190,23 +191,27 @@ abstract class Tuple extends Iterable<dynamic> {
       }
 
       return switch (truncateToLength) {
-        0 => Tuple0(),
+        0 => const Tuple0(),
         1 => Tuple1<dynamic>.fromList(items, true),
         2 => Tuple2<dynamic, dynamic>.fromList(items, true),
         3 => Tuple3<dynamic, dynamic, dynamic>.fromList(items, true),
         4 => Tuple4<dynamic, dynamic, dynamic, dynamic>.fromList(items, true),
         5 => Tuple5<dynamic, dynamic, dynamic, dynamic, dynamic>.fromList(
-            items, true),
+            items,
+            true,
+          ),
         6 =>
           Tuple6<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>.fromList(
-              items, true),
+            items,
+            true,
+          ),
         7 => Tuple7<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
             dynamic>.fromList(items, true),
         8 => Tuple8<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
             dynamic, dynamic>.fromList(items, true),
         9 => Tuple9<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
             dynamic, dynamic, dynamic>.fromList(items, true),
-        _ => throw StateError('Unknown error, this shouldn\'t happen'),
+        _ => throw StateError("Unknown error, this shouldn't happen"),
       };
     }
 
@@ -215,13 +220,13 @@ abstract class Tuple extends Iterable<dynamic> {
         'Tuples of length greater than 9 are unsupported by `Tuple.fromList`. '
         'If you wish to dynamically truncate lists to a fixed length Tuple, '
         'include the `truncateToLength` parameter to specify a fixed length or use '
-        'one of the derived Tuple classes\' `fromList` factories with the `trim` '
+        "one of the derived Tuple classes' `fromList` factories with the `trim` "
         'parameter set to true. (For example, `Tuple4.fromList(list, true)`)',
       );
     }
 
     return switch (items.length) {
-      0 => Tuple0(),
+      0 => const Tuple0(),
       1 => Tuple1<dynamic>.fromList(items),
       2 => Tuple2<dynamic, dynamic>.fromList(items),
       3 => Tuple3<dynamic, dynamic, dynamic>.fromList(items),
@@ -229,14 +234,15 @@ abstract class Tuple extends Iterable<dynamic> {
       5 => Tuple5<dynamic, dynamic, dynamic, dynamic, dynamic>.fromList(items),
       6 =>
         Tuple6<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>.fromList(
-            items),
+          items,
+        ),
       7 => Tuple7<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
           dynamic>.fromList(items),
       8 => Tuple8<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
           dynamic>.fromList(items),
       9 => Tuple9<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
           dynamic, dynamic>.fromList(items),
-      _ => throw StateError('Unknown error, this shouldn\'t happen'),
+      _ => throw StateError("Unknown error, this shouldn't happen"),
     };
   }
 }
@@ -251,13 +257,15 @@ class Tuple0 extends Tuple {
   ///
   /// (For [Tuple0], the value of `record` is ignored and an empty tuple is
   /// returned.)
-  factory Tuple0.fromRecord(() record) => Tuple0();
+  // ignore: avoid_unused_constructor_parameters
+  factory Tuple0.fromRecord(() record) => const Tuple0();
 
   /// Creates an empty tuple from a map/JSON source.
   ///
   /// (For [Tuple0], the value of `map` is ignored and the constructor just
   /// returns an empty tuple by default.)
-  factory Tuple0.fromJson(Map<String, dynamic> map) => Tuple0();
+  // ignore: avoid_unused_constructor_parameters
+  factory Tuple0.fromJson(Map<String, dynamic> map) => const Tuple0();
 
   /// Creates an empty tuple from a list source, optionally trimming excess items
   /// from the list.
@@ -266,29 +274,33 @@ class Tuple0 extends Tuple {
   /// thrown.
   factory Tuple0.fromList(List<dynamic> list, [bool trim = false]) {
     if (!trim && list.isNotEmpty) {
-      throw ArgumentError.value('list',
-          'The given list has more than 0 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 0 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
-    return Tuple0();
+    return const Tuple0();
   }
 
   /// Clones this tuple where the clone is cast with the specified type arguments.
   Tuple0 asType() {
     throw UnsupportedError(
-        'Tuple0 does not have any items and therefore no types to cast');
+      'Tuple0 does not have any items and therefore no types to cast',
+    );
   }
 
   /// Clones this tuple where the clone is cast with dynamically-typed items.
   Tuple1<dynamic> asDynamic() {
     throw UnsupportedError(
-        'Tuple0 does not have any items and therefore no types to cast');
+      'Tuple0 does not have any items and therefore no types to cast',
+    );
   }
 
   /// Creates a copy tuple with the elements from this tuple with the value of
   /// each item optionally overridden.
   ///
   /// (For [Tuple0], this merely produces another empty tuple.)
-  Tuple0 copyWith() => Tuple0();
+  Tuple0 copyWith() => const Tuple0();
 
   /// A list of boolean values indicating whether certain items in this
   /// tuple should be retained or discarded. The length of the list must
@@ -298,7 +310,8 @@ class Tuple0 extends Tuple {
   /// retain or support.
   Tuple copyWithout({required List<bool> indices}) {
     throw UnsupportedError(
-        'Tuple0 does not have any items to retain or discard.');
+      'Tuple0 does not have any items to retain or discard.',
+    );
   }
 
   /// Converts this tuple into a map for JSON serialization.
@@ -328,9 +341,7 @@ class Tuple0 extends Tuple {
   }
 
   @override
-  int get hashCode {
-    return 0;
-  }
+  int get hashCode => 0;
 
   /// Returns the constant length of this tuple.
   @override
@@ -361,11 +372,15 @@ class Tuple1<T> extends Tuple {
   factory Tuple1.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.isEmpty) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 1 element.');
+        'list',
+        'The given list has less than 1 element.',
+      );
     }
     if (!trim && list.length > 1) {
-      throw ArgumentError.value('list',
-          'The given list has more than 1 element. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 1 element. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple1(list[0] as T);
   }
@@ -374,7 +389,8 @@ class Tuple1<T> extends Tuple {
   Tuple1<U> asType<U>() {
     if (item is! U) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple1<U>(item as U);
   }
@@ -396,10 +412,11 @@ class Tuple1<T> extends Tuple {
   Tuple copyWithout({required List<bool> indices}) {
     if (indices.length != 1) {
       throw ArgumentError(
-          'Length of given list must be same length as this tuple.');
+        'Length of given list must be same length as this tuple.',
+      );
     }
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -437,14 +454,7 @@ class Tuple1<T> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item.hashCode;
-
-    return result;
-  }
+  int get hashCode => Object.hashAll([item]);
 
   /// Returns the constant length of this tuple.
   @override
@@ -484,11 +494,15 @@ class Tuple2<T0, T1> extends Tuple {
   factory Tuple2.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.length < 2) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 2 elements.');
+        'list',
+        'The given list has less than 2 elements.',
+      );
     }
     if (!trim && list.length > 2) {
-      throw ArgumentError.value('list',
-          'The given list has more than 2 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 2 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple2(
       list[0] as T0,
@@ -500,7 +514,8 @@ class Tuple2<T0, T1> extends Tuple {
   Tuple2<U0, U1> asType<U0, U1>() {
     if (item0 is! U0 || item1 is! U1) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple2<U0, U1>(item0 as U0, item1 as U1);
   }
@@ -530,10 +545,12 @@ class Tuple2<T0, T1> extends Tuple {
   /// not have typing preserved. This can be fixed by calling [asType] on the
   /// result.
   Tuple copyWithout({required List<bool> indices}) {
-    assert(indices.length == 2,
-        'Length of given list must be same length as tuple.');
+    assert(
+      indices.length == 2,
+      'Length of given list must be same length as tuple.',
+    );
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -577,15 +594,7 @@ class Tuple2<T0, T1> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item0.hashCode;
-    result = prime * result + item1.hashCode;
-
-    return result;
-  }
+  int get hashCode => Object.hashAll([item0, item1]);
 
   /// Returns the constant length of this tuple.
   @override
@@ -629,11 +638,15 @@ class Tuple3<T0, T1, T2> extends Tuple {
   factory Tuple3.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.length < 3) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 3 elements.');
+        'list',
+        'The given list has less than 3 elements.',
+      );
     }
     if (!trim && list.length > 3) {
-      throw ArgumentError.value('list',
-          'The given list has more than 3 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 3 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple3(
       list[0] as T0,
@@ -646,7 +659,8 @@ class Tuple3<T0, T1, T2> extends Tuple {
   Tuple3<U0, U1, U2> asType<U0, U1, U2>() {
     if (item0 is! U0 || item1 is! U1 || item2 is! U2) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple3<U0, U1, U2>(
       item0 as U0,
@@ -691,10 +705,12 @@ class Tuple3<T0, T1, T2> extends Tuple {
   /// not have typing preserved. This can be fixed by calling [asType] on the
   /// result.
   Tuple copyWithout({required List<bool> indices}) {
-    assert(indices.length == 3,
-        'Length of given list must be same length as tuple.');
+    assert(
+      indices.length == 3,
+      'Length of given list must be same length as tuple.',
+    );
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -747,16 +763,7 @@ class Tuple3<T0, T1, T2> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item0.hashCode;
-    result = prime * result + item1.hashCode;
-    result = prime * result + item2.hashCode;
-
-    return result;
-  }
+  int get hashCode => Object.hashAll([item0, item1, item2]);
 
   @override
   String toString() => '($item0, $item1, $item2)';
@@ -797,11 +804,15 @@ class Tuple4<T0, T1, T2, T3> extends Tuple {
   factory Tuple4.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.length < 4) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 4 elements.');
+        'list',
+        'The given list has less than 4 elements.',
+      );
     }
     if (!trim && list.length > 4) {
-      throw ArgumentError.value('list',
-          'The given list has more than 4 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 4 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple4(
       list[0] as T0,
@@ -815,7 +826,8 @@ class Tuple4<T0, T1, T2, T3> extends Tuple {
   Tuple4<U0, U1, U2, U3> asType<U0, U1, U2, U3>() {
     if (item0 is! U0 || item1 is! U1 || item2 is! U2 || item3 is! U3) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple4<U0, U1, U2, U3>(
       item0 as U0,
@@ -865,10 +877,12 @@ class Tuple4<T0, T1, T2, T3> extends Tuple {
   /// not have typing preserved. This can be fixed by calling [asType] on the
   /// result.
   Tuple copyWithout({required List<bool> indices}) {
-    assert(indices.length == 4,
-        'Length of given list must be same length as tuple.');
+    assert(
+      indices.length == 4,
+      'Length of given list must be same length as tuple.',
+    );
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -926,17 +940,7 @@ class Tuple4<T0, T1, T2, T3> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item0.hashCode;
-    result = prime * result + item1.hashCode;
-    result = prime * result + item2.hashCode;
-    result = prime * result + item3.hashCode;
-
-    return result;
-  }
+  int get hashCode => Object.hashAll([item0, item1, item2, item3]);
 
   @override
   String toString() => '($item0, $item1, $item2, $item3)';
@@ -981,11 +985,15 @@ class Tuple5<T0, T1, T2, T3, T4> extends Tuple {
   factory Tuple5.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.length < 5) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 5 elements.');
+        'list',
+        'The given list has less than 5 elements.',
+      );
     }
     if (!trim && list.length > 5) {
-      throw ArgumentError.value('list',
-          'The given list has more than 5 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 5 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple5(
       list[0] as T0,
@@ -1004,7 +1012,8 @@ class Tuple5<T0, T1, T2, T3, T4> extends Tuple {
         item3 is! U3 ||
         item4 is! U4) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple5<U0, U1, U2, U3, U4>(
       item0 as U0,
@@ -1059,10 +1068,12 @@ class Tuple5<T0, T1, T2, T3, T4> extends Tuple {
   /// not have typing preserved. This can be fixed by calling [asType] on the
   /// result.
   Tuple copyWithout({required List<bool> indices}) {
-    assert(indices.length == 5,
-        'Length of given list must be same length as tuple.');
+    assert(
+      indices.length == 5,
+      'Length of given list must be same length as tuple.',
+    );
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -1125,18 +1136,7 @@ class Tuple5<T0, T1, T2, T3, T4> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item0.hashCode;
-    result = prime * result + item1.hashCode;
-    result = prime * result + item2.hashCode;
-    result = prime * result + item3.hashCode;
-    result = prime * result + item4.hashCode;
-
-    return result;
-  }
+  int get hashCode => Object.hashAll([item0, item1, item2, item3, item4]);
 
   @override
   String toString() => '($item0, $item1, $item2, $item3, $item4)';
@@ -1185,11 +1185,15 @@ class Tuple6<T0, T1, T2, T3, T4, T5> extends Tuple {
   factory Tuple6.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.length < 6) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 6 elements.');
+        'list',
+        'The given list has less than 6 elements.',
+      );
     }
     if (!trim && list.length > 6) {
-      throw ArgumentError.value('list',
-          'The given list has more than 6 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 6 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple6(
       list[0] as T0,
@@ -1210,7 +1214,8 @@ class Tuple6<T0, T1, T2, T3, T4, T5> extends Tuple {
         item4 is! U4 ||
         item5 is! U5) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple6<U0, U1, U2, U3, U4, U5>(
       item0 as U0,
@@ -1270,10 +1275,12 @@ class Tuple6<T0, T1, T2, T3, T4, T5> extends Tuple {
   /// not have typing preserved. This can be fixed by calling [asType] on the
   /// result.
   Tuple copyWithout({required List<bool> indices}) {
-    assert(indices.length == 6,
-        'Length of given list must be same length as tuple.');
+    assert(
+      indices.length == 6,
+      'Length of given list must be same length as tuple.',
+    );
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -1342,19 +1349,8 @@ class Tuple6<T0, T1, T2, T3, T4, T5> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item0.hashCode;
-    result = prime * result + item1.hashCode;
-    result = prime * result + item2.hashCode;
-    result = prime * result + item3.hashCode;
-    result = prime * result + item4.hashCode;
-    result = prime * result + item5.hashCode;
-
-    return result;
-  }
+  int get hashCode =>
+      Object.hashAll([item0, item1, item2, item3, item4, item5]);
 
   @override
   String toString() => '($item0, $item1, $item2, $item3, $item4, $item5)';
@@ -1407,11 +1403,15 @@ class Tuple7<T0, T1, T2, T3, T4, T5, T6> extends Tuple {
   factory Tuple7.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.length < 7) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 7 elements.');
+        'list',
+        'The given list has less than 7 elements.',
+      );
     }
     if (!trim && list.length > 7) {
-      throw ArgumentError.value('list',
-          'The given list has more than 7 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 7 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple7(
       list[0] as T0,
@@ -1434,7 +1434,8 @@ class Tuple7<T0, T1, T2, T3, T4, T5, T6> extends Tuple {
         item5 is! U5 ||
         item6 is! U6) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple7<U0, U1, U2, U3, U4, U5, U6>(
       item0 as U0,
@@ -1500,10 +1501,12 @@ class Tuple7<T0, T1, T2, T3, T4, T5, T6> extends Tuple {
   /// not have typing preserved. This can be fixed by calling [asType] on the
   /// result.
   Tuple copyWithout({required List<bool> indices}) {
-    assert(indices.length == 7,
-        'Length of given list must be same length as tuple.');
+    assert(
+      indices.length == 7,
+      'Length of given list must be same length as tuple.',
+    );
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -1577,20 +1580,8 @@ class Tuple7<T0, T1, T2, T3, T4, T5, T6> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item0.hashCode;
-    result = prime * result + item1.hashCode;
-    result = prime * result + item2.hashCode;
-    result = prime * result + item3.hashCode;
-    result = prime * result + item4.hashCode;
-    result = prime * result + item5.hashCode;
-    result = prime * result + item6.hashCode;
-
-    return result;
-  }
+  int get hashCode =>
+      Object.hashAll([item0, item1, item2, item3, item4, item5, item6]);
 
   @override
   String toString() =>
@@ -1648,11 +1639,15 @@ class Tuple8<T0, T1, T2, T3, T4, T5, T6, T7> extends Tuple {
   factory Tuple8.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.length < 8) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 8 elements.');
+        'list',
+        'The given list has less than 8 elements.',
+      );
     }
     if (!trim && list.length > 8) {
-      throw ArgumentError.value('list',
-          'The given list has more than 8 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 8 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple8(
       list[0] as T0,
@@ -1678,7 +1673,8 @@ class Tuple8<T0, T1, T2, T3, T4, T5, T6, T7> extends Tuple {
         item6 is! U6 ||
         item7 is! U7) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple8<U0, U1, U2, U3, U4, U5, U6, U7>(
       item0 as U0,
@@ -1749,10 +1745,12 @@ class Tuple8<T0, T1, T2, T3, T4, T5, T6, T7> extends Tuple {
   /// not have typing preserved. This can be fixed by calling [asType] on the
   /// result.
   Tuple copyWithout({required List<bool> indices}) {
-    assert(indices.length == 8,
-        'Length of given list must be same length as tuple.');
+    assert(
+      indices.length == 8,
+      'Length of given list must be same length as tuple.',
+    );
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -1831,21 +1829,8 @@ class Tuple8<T0, T1, T2, T3, T4, T5, T6, T7> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item0.hashCode;
-    result = prime * result + item1.hashCode;
-    result = prime * result + item2.hashCode;
-    result = prime * result + item3.hashCode;
-    result = prime * result + item4.hashCode;
-    result = prime * result + item5.hashCode;
-    result = prime * result + item6.hashCode;
-    result = prime * result + item7.hashCode;
-
-    return result;
-  }
+  int get hashCode =>
+      Object.hashAll([item0, item1, item2, item3, item4, item5, item6, item7]);
 
   @override
   String toString() =>
@@ -1908,11 +1893,15 @@ class Tuple9<T0, T1, T2, T3, T4, T5, T6, T7, T8> extends Tuple {
   factory Tuple9.fromList(List<dynamic> list, [bool trim = false]) {
     if (list.length < 9) {
       throw ArgumentError.value(
-          'list', 'The given list has less than 9 elements.');
+        'list',
+        'The given list has less than 9 elements.',
+      );
     }
     if (!trim && list.length > 9) {
-      throw ArgumentError.value('list',
-          'The given list has more than 9 elements. Use `trim: true` if you intended to ignore excess elements.');
+      throw ArgumentError.value(
+        'list',
+        'The given list has more than 9 elements. Use `trim: true` if you intended to ignore excess elements.',
+      );
     }
     return Tuple9(
       list[0] as T0,
@@ -1940,7 +1929,8 @@ class Tuple9<T0, T1, T2, T3, T4, T5, T6, T7, T8> extends Tuple {
         item7 is! U7 ||
         item8 is! U8) {
       throw StateError(
-          'The provided type arguments do not match the runtime type of this tuple\'s items');
+        "The provided type arguments do not match the runtime type of this tuple's items",
+      );
     }
     return Tuple9<U0, U1, U2, U3, U4, U5, U6, U7, U8>(
       item0 as U0,
@@ -2016,10 +2006,12 @@ class Tuple9<T0, T1, T2, T3, T4, T5, T6, T7, T8> extends Tuple {
   /// not have typing preserved. This can be fixed by calling [asType] on the
   /// result.
   Tuple copyWithout({required List<bool> indices}) {
-    assert(indices.length == 9,
-        'Length of given list must be same length as tuple.');
+    assert(
+      indices.length == 9,
+      'Length of given list must be same length as tuple.',
+    );
 
-    var values = <dynamic>[];
+    final values = <dynamic>[];
     for (var i = 0; i < indices.length; i++) {
       if (indices[i]) {
         values.add(this[i]);
@@ -2103,22 +2095,9 @@ class Tuple9<T0, T1, T2, T3, T4, T5, T6, T7, T8> extends Tuple {
   }
 
   @override
-  int get hashCode {
-    final prime = 31;
-    var result = 1;
-
-    result = prime * result + item0.hashCode;
-    result = prime * result + item1.hashCode;
-    result = prime * result + item2.hashCode;
-    result = prime * result + item3.hashCode;
-    result = prime * result + item4.hashCode;
-    result = prime * result + item5.hashCode;
-    result = prime * result + item6.hashCode;
-    result = prime * result + item7.hashCode;
-    result = prime * result + item8.hashCode;
-
-    return result;
-  }
+  int get hashCode => Object.hashAll(
+        [item0, item1, item2, item3, item4, item5, item6, item7, item8],
+      );
 
   @override
   String toString() =>

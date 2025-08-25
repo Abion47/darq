@@ -22,7 +22,9 @@ void main() {
 
       // Zero interval error
       expect(
-          () => RangeIterable(2, 5, step: 0), throwsA(isA<AssertionError>()));
+        () => RangeIterable(2, 5, step: 0),
+        throwsA(isA<AssertionError>()),
+      );
     });
 
     test('Creating an inclusive range iterable', () {

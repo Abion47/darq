@@ -12,8 +12,10 @@ void main() {
     test('Mapping using index', () {
       final list = ['a', 'b', 'c', 'd', 'e'];
       final result = list.select((c, i) => '${i}_${c.codeUnits[0]}');
-      expect(result,
-          orderedEquals(<String>['0_97', '1_98', '2_99', '3_100', '4_101']));
+      expect(
+        result,
+        orderedEquals(<String>['0_97', '1_98', '2_99', '3_100', '4_101']),
+      );
     });
   });
 }

@@ -31,7 +31,7 @@ extension DistinctExtension<T> on Iterable<T> {
     keySelector ??= (T v) => v as Object;
     final set = <dynamic>{};
 
-    for (var t in this) {
+    for (final t in this) {
       if (set.add(keySelector(t))) yield t;
     }
   }

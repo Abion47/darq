@@ -19,7 +19,7 @@ extension DefaultRangeIfEmptyExtension<T> on Iterable<T> {
     ArgumentError.checkNotNull(defaultVal, 'defaultVal');
 
     var hasValues = false;
-    for (var v in this) {
+    for (final v in this) {
       yield v;
       hasValues = true;
     }

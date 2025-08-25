@@ -15,7 +15,11 @@ extension InsertAllExtension<T> on Iterable<T> {
     }
     if (index < 0) {
       throw RangeError.index(
-          index, this, 'index', 'The index must not be negative.');
+        index,
+        this,
+        'index',
+        'The index must not be negative.',
+      );
     }
 
     final iterator = this.iterator;

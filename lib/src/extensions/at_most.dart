@@ -1,4 +1,4 @@
-import '../utility/equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension AtMostExtension<T> on Iterable<T> {
   /// Returns true if all elements in the iterable are equal to or less than [value].

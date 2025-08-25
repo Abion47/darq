@@ -1,5 +1,5 @@
-import 'package:test/test.dart';
 import 'package:darq/darq.dart';
+import 'package:test/test.dart';
 
 void main() {
   group('insertWhere', () {
@@ -14,12 +14,12 @@ void main() {
     });
 
     test('Insert into short lists', () {
-      var list = ['a'];
-      var result = list.insertWhere('e', (e) => e == 'c');
+      final list = ['a'];
+      final result = list.insertWhere('e', (e) => e == 'c');
       expect(result, orderedEquals(['a']));
 
-      var list2 = <String>[];
-      var result2 = list2.insertWhere('e', (e) => e == 'c');
+      final list2 = <String>[];
+      final result2 = list2.insertWhere('e', (e) => e == 'c');
       expect(result2, orderedEquals([]));
     });
   });

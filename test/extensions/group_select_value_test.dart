@@ -18,15 +18,15 @@ void main() {
       expect(results, [
         {
           'key': 'a',
-          'chars': ['a', 'a']
+          'chars': ['a', 'a'],
         },
         {
           'key': 'b',
-          'chars': ['b']
+          'chars': ['b'],
         },
         {
           'key': 'c',
-          'chars': ['c', 'c', 'c']
+          'chars': ['c', 'c', 'c'],
         },
       ]);
     });
@@ -53,17 +53,17 @@ void main() {
         {
           'key': 8,
           'names': ['Barley'],
-          'count': 1
+          'count': 1,
         },
         {
           'key': 4,
           'names': ['Boots', 'Daisy'],
-          'count': 2
+          'count': 2,
         },
         {
           'key': 1,
           'names': ['Whiskers'],
-          'count': 1
+          'count': 1,
         },
       ]);
     });
@@ -94,17 +94,17 @@ void main() {
         {
           'key': 8.3,
           'names': ['Barley'],
-          'count': 1
+          'count': 1,
         },
         {
           'key': 4.9,
           'names': ['Boots', 'Daisy'],
-          'count': 2
+          'count': 2,
         },
         {
           'key': 1.5,
           'names': ['Whiskers'],
-          'count': 1
+          'count': 1,
         },
       ]);
     });

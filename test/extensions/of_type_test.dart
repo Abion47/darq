@@ -16,7 +16,7 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
       final result = test.ofType<int>();
@@ -33,7 +33,7 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
       final result = test.ofType2<int, double>();
@@ -50,7 +50,7 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
       final result = test.ofType3<int, double, String>();
@@ -67,10 +67,10 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
-      var result = test.ofType4<int, double, String, bool>();
+      final result = test.ofType4<int, double, String, bool>();
       expect(result, orderedEquals(test.take(4)));
     });
 
@@ -84,7 +84,7 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
       final result = test.ofType5<int, double, String, bool, List<int>>();
@@ -101,7 +101,7 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
       final result =
@@ -119,7 +119,7 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
       final result = test.ofType7<int, double, String, bool, List<int>,
@@ -137,7 +137,7 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
       final result = test.ofType8<int, double, String, bool, List<int>,
@@ -155,7 +155,7 @@ void main() {
         <String>{},
         <String, int>{},
         Pet('Spot', 4),
-        Person('Bill'),
+        const Person('Bill'),
         () => <String, dynamic>{},
       ];
       final result = test.ofType9<int, double, String, bool, List<int>,

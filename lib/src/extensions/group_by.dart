@@ -1,5 +1,5 @@
-import '../utility/equality_comparer.dart';
-import '../utility/grouping.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/grouping.dart';
 
 extension GroupByExtension<T> on Iterable<T> {
   /// Groups the elements in the iterable by a key.

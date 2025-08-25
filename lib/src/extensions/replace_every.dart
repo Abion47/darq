@@ -17,12 +17,18 @@ extension ReplaceEveryExtension<T> on Iterable<T> {
   }) sync* {
     if (step < 1) {
       throw ArgumentError.value(
-          step, 'step', 'The value of "step" must be greater than one.');
+        step,
+        'step',
+        'The value of "step" must be greater than one.',
+      );
     }
 
     if (skip < 0) {
       throw ArgumentError.value(
-          skip, 'offset', 'Negative values for "offset" aren\'t permitted.');
+        skip,
+        'offset',
+        'Negative values for "offset" aren\'t permitted.',
+      );
     }
 
     final iterator = this.iterator;

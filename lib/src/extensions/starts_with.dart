@@ -1,4 +1,4 @@
-import '../utility/equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension StartsWithExtension<T> on Iterable<T> {
   /// Returns true if this iterable starts with the same elements that are in
@@ -11,7 +11,7 @@ extension StartsWithExtension<T> on Iterable<T> {
 
     final iterator = this.iterator;
 
-    for (var o in other) {
+    for (final o in other) {
       if (!iterator.moveNext()) {
         return false;
       }

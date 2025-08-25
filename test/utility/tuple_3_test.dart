@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   group('tuple3', () {
-    final reference = Tuple3(
+    const reference = Tuple3(
       0,
       0.1,
       'a',
@@ -16,7 +16,7 @@ void main() {
 
     test('construction', () {
       // From Constructor
-      final constructed = Tuple3(
+      const constructed = Tuple3(
         0,
         0.1,
         'a',
@@ -47,11 +47,13 @@ void main() {
       testTuple(fromMap);
 
       // From record
-      final fromRecord = Tuple3<int, double, String>.fromRecord((
-        0,
-        0.1,
-        'a',
-      ));
+      final fromRecord = Tuple3<int, double, String>.fromRecord(
+        (
+          0,
+          0.1,
+          'a',
+        ),
+      );
       testTuple(fromRecord);
     });
 
@@ -85,12 +87,16 @@ void main() {
 
     test('casting', () {
       expect(reference, isA<Tuple3<int, double, String>>());
-      expect(reference.asType<num, double, String>(),
-          isA<Tuple3<num, double, String>>());
+      expect(
+        reference.asType<num, double, String>(),
+        isA<Tuple3<num, double, String>>(),
+      );
       expect(reference.asDynamic(), isA<Tuple3<dynamic, dynamic, dynamic>>());
 
-      expect(() => reference.asType<double, double, double>(),
-          throwsA(isA<StateError>()));
+      expect(
+        () => reference.asType<double, double, double>(),
+        throwsA(isA<StateError>()),
+      );
     });
 
     test('cloning', () {
@@ -102,11 +108,13 @@ void main() {
       expect(copy1.item2, equals('a'));
 
       // copyWithout
-      final copy2 = reference.copyWithout(indices: [
-        true,
-        false,
-        true,
-      ]) as Tuple2;
+      final copy2 = reference.copyWithout(
+        indices: [
+          true,
+          false,
+          true,
+        ],
+      ) as Tuple2;
 
       expect(copy2, isA<Tuple2<dynamic, dynamic>>());
       expect(copy2.asType<int, String>(), isA<Tuple2<int, String>>());
@@ -138,8 +146,8 @@ void main() {
     });
 
     test('comparison', () {
-      final otherA = Tuple3(0, 0.1, 'a');
-      final otherB = Tuple3(10, 0.1, 'a');
+      const otherA = Tuple3(0, 0.1, 'a');
+      const otherB = Tuple3(10, 0.1, 'a');
 
       expect(reference == otherA, isTrue);
       expect(reference.hashCode, otherA.hashCode);

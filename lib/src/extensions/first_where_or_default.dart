@@ -25,7 +25,7 @@ extension FirstWhereOrDefaultExtension<T> on Iterable<T> {
   T? firstWhereOrDefault(bool Function(T value) condition, {T? defaultValue}) {
     if (isEmpty) return defaultValue;
 
-    for (var v in this) {
+    for (final v in this) {
       if (condition(v)) {
         return v;
       }

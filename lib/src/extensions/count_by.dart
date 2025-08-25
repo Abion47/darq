@@ -10,7 +10,7 @@ extension CountByExtension<T> on Iterable<T> {
     TKey Function(T element) keySelector,
   ) {
     final countMap = HashMap<TKey, int>();
-    for (var o in this) {
+    for (final o in this) {
       final key = keySelector(o);
       countMap[key] = (countMap[key] ?? 0) + 1;
     }

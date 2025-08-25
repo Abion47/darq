@@ -28,7 +28,7 @@ void main() {
     });
 
     test('Error: on unsupported type with no comparer', () {
-      var list = [Symbol.empty, Symbol.empty];
+      final list = [Symbol.empty, Symbol.empty];
       void task() => list.max();
       expect(task, throwsA(isA<ArgumentError>()));
     });

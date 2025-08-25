@@ -6,7 +6,11 @@ extension ReplaceAtExtension<T> on Iterable<T> {
   Iterable<T> replaceAt(T value, {required int at}) sync* {
     if (at < 0) {
       throw RangeError.index(
-          at, this, 'at', 'The value of "at" must be greater than zero.');
+        at,
+        this,
+        'at',
+        'The value of "at" must be greater than zero.',
+      );
     }
 
     final iterator = this.iterator;

@@ -1,6 +1,6 @@
 import 'dart:collection';
 
-import '../utility/equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension ToSplayTreeMapExtension<T> on Iterable<T> {
   /// Converts the iterable to a [SplayTreeMap].
@@ -29,7 +29,7 @@ extension ToSplayTreeMapExtension<T> on Iterable<T> {
     keyComparer ??= EqualityComparer.forType<TKey>().sort;
 
     final map = SplayTreeMap<TKey, TValue>(keyComparer);
-    map.addEntries([for (var o in this) entrySelector(o)]);
+    map.addEntries([for (final o in this) entrySelector(o)]);
     if (modifiable) return map;
     return UnmodifiableMapView(map);
   }

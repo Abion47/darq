@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   group('tuple0', () {
-    final reference = Tuple0();
+    const reference = Tuple0();
 
     void testTuple(Tuple tuple) {
       expect(tuple, isA<Tuple0>());
@@ -12,7 +12,7 @@ void main() {
 
     test('construction', () {
       // From Constructor
-      final constructed = Tuple0();
+      const constructed = Tuple0();
       testTuple(constructed);
 
       // From list
@@ -85,7 +85,7 @@ void main() {
     });
 
     test('comparison', () {
-      final other = Tuple0();
+      const other = Tuple0();
 
       expect(reference == other, isTrue);
       expect(reference.hashCode, other.hashCode);

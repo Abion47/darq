@@ -23,7 +23,7 @@ extension LastWhereOrDefaultExtension<T> on Iterable<T> {
     var found = false;
     T? val;
 
-    for (var v in this) {
+    for (final v in this) {
       if (condition(v)) {
         val = v;
         found = true;

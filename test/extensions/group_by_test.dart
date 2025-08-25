@@ -47,12 +47,16 @@ void main() {
       expect(results.length, 8);
 
       expect(results.elementAt(0).key, 'ZZ');
-      expect(results.elementAt(0).elements,
-          orderedEquals(<String>['ZZ', 'ZZ', 'ZZ', 'ZZ']));
+      expect(
+        results.elementAt(0).elements,
+        orderedEquals(<String>['ZZ', 'ZZ', 'ZZ', 'ZZ']),
+      );
 
       expect(results.elementAt(1).key, 'AA');
       expect(
-          results.elementAt(1).elements, orderedEquals(<String>['AA', 'AA']));
+        results.elementAt(1).elements,
+        orderedEquals(<String>['AA', 'AA']),
+      );
 
       expect(results.elementAt(2).key, 'AB');
       expect(results.elementAt(2).elements, orderedEquals(<String>['AB']));

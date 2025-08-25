@@ -31,15 +31,19 @@ void main() {
 
     test('on custom type: pass', () {
       final list = [Pet('bill', 2), Pet('bill', 4), Pet('bill', 5)];
-      final result = list.atLeast(Pet('', 1),
-          sorter: (p1, p2) => p1.age.compareTo(p2.age));
+      final result = list.atLeast(
+        Pet('', 1),
+        sorter: (p1, p2) => p1.age.compareTo(p2.age),
+      );
       expect(result, isTrue);
     });
 
     test('on custom type: fail', () {
       final list = [Pet('bill', 2), Pet('bill', 4), Pet('bill', 5)];
-      final result = list.atLeast(Pet('', 3),
-          sorter: (p1, p2) => p1.age.compareTo(p2.age));
+      final result = list.atLeast(
+        Pet('', 3),
+        sorter: (p1, p2) => p1.age.compareTo(p2.age),
+      );
       expect(result, isFalse);
     });
 

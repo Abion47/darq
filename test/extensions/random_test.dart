@@ -12,7 +12,7 @@ void main() {
 
     test('on empty list', () {
       final list = [];
-      task() => list.random();
+      dynamic task() => list.random();
       expect(task, throwsA(isA<StateError>()));
     });
   });

@@ -7,7 +7,10 @@ extension PadEndExtension<T> on Iterable<T> {
   Iterable<T> padEnd(int length, {required T padding}) sync* {
     if (length < 0) {
       throw ArgumentError.value(
-          length, 'length', 'The value for "length" cannot be less than zero.');
+        length,
+        'length',
+        'The value for "length" cannot be less than zero.',
+      );
     }
 
     if (length == 0) {
@@ -17,7 +20,7 @@ extension PadEndExtension<T> on Iterable<T> {
 
     var count = 0;
 
-    for (var o in this) {
+    for (final o in this) {
       yield o;
       count++;
     }

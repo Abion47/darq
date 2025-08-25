@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   group('tuple4', () {
-    final reference = Tuple4(
+    const reference = Tuple4(
       0,
       0.1,
       'a',
@@ -17,7 +17,7 @@ void main() {
 
     test('construction', () {
       // From Constructor
-      final constructed = Tuple4(
+      const constructed = Tuple4(
         0,
         0.1,
         'a',
@@ -52,12 +52,14 @@ void main() {
       testTuple(fromMap);
 
       // From record
-      final fromRecord = Tuple4<int, double, String, bool>.fromRecord((
-        0,
-        0.1,
-        'a',
-        false,
-      ));
+      final fromRecord = Tuple4<int, double, String, bool>.fromRecord(
+        (
+          0,
+          0.1,
+          'a',
+          false,
+        ),
+      );
 
       testTuple(fromRecord);
     });
@@ -96,13 +98,19 @@ void main() {
 
     test('casting', () {
       expect(reference, isA<Tuple4<int, double, String, bool>>());
-      expect(reference.asType<num, double, String, bool>(),
-          isA<Tuple4<num, double, String, bool>>());
-      expect(reference.asDynamic(),
-          isA<Tuple4<dynamic, dynamic, dynamic, dynamic>>());
+      expect(
+        reference.asType<num, double, String, bool>(),
+        isA<Tuple4<num, double, String, bool>>(),
+      );
+      expect(
+        reference.asDynamic(),
+        isA<Tuple4<dynamic, dynamic, dynamic, dynamic>>(),
+      );
 
-      expect(() => reference.asType<double, double, double, double>(),
-          throwsA(isA<StateError>()));
+      expect(
+        () => reference.asType<double, double, double, double>(),
+        throwsA(isA<StateError>()),
+      );
     });
 
     test('cloning', () {
@@ -115,12 +123,14 @@ void main() {
       expect(copy1.item3, equals(true));
 
       // copyWithout
-      final copy2 = reference.copyWithout(indices: [
-        true,
-        false,
-        true,
-        false,
-      ]) as Tuple2;
+      final copy2 = reference.copyWithout(
+        indices: [
+          true,
+          false,
+          true,
+          false,
+        ],
+      ) as Tuple2;
 
       expect(copy2, isA<Tuple2<dynamic, dynamic>>());
       expect(copy2.asType<int, String>(), isA<Tuple2<int, String>>());
@@ -154,8 +164,8 @@ void main() {
     });
 
     test('comparison', () {
-      final otherA = Tuple4(0, 0.1, 'a', false);
-      final otherB = Tuple4(10, 0.1, 'a', false);
+      const otherA = Tuple4(0, 0.1, 'a', false);
+      const otherB = Tuple4(10, 0.1, 'a', false);
 
       expect(reference == otherA, isTrue);
       expect(reference.hashCode, otherA.hashCode);

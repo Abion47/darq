@@ -1,4 +1,4 @@
-import 'to_linked_hash_map.dart';
+import 'package:darq/src/extensions/to_linked_hash_map.dart';
 
 extension ToMapExtension<T> on Iterable<T> {
   /// Converts the iterable to a [Map].

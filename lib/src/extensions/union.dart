@@ -28,19 +28,21 @@ extension UnionExtension<T> on Iterable<T> {
   ///
   ///       // Result: [1, 2, 3, 4, 5, 6]
   ///     }
-  Iterable<T> union(Iterable<T> other,
-      [Object Function(T element)? selector]) sync* {
+  Iterable<T> union(
+    Iterable<T> other, [
+    Object Function(T element)? selector,
+  ]) sync* {
     selector ??= (T v) => v as Object;
 
     final set = <dynamic>{};
 
-    for (var v in this) {
+    for (final v in this) {
       if (set.add(selector(v))) {
         yield v;
       }
     }
 
-    for (var v in other) {
+    for (final v in other) {
       if (set.add(selector(v))) {
         yield v;
       }

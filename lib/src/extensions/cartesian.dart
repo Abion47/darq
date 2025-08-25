@@ -1,4 +1,4 @@
-import '../utility/tuple.dart';
+import 'package:darq/src/utility/tuple.dart';
 
 extension CartesianExtension<T> on Iterable<T> {
   /// Generates the cartesian product of this iterable and [other].
@@ -8,8 +8,8 @@ extension CartesianExtension<T> on Iterable<T> {
   /// of an iterable of [Tuple2] with each combination of each element from this
   /// iterable and each element from [other].
   Iterable<Tuple2<T, T2>> cartesian<T2>(Iterable<T2> other) sync* {
-    for (var a in this) {
-      for (var b in other) {
+    for (final a in this) {
+      for (final b in other) {
         yield Tuple2(a, b);
       }
     }
@@ -25,9 +25,9 @@ extension CartesianExtension<T> on Iterable<T> {
     Iterable<T2> o2,
     Iterable<T3> o3,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
           yield Tuple3(a, b, c);
         }
       }
@@ -45,10 +45,10 @@ extension CartesianExtension<T> on Iterable<T> {
     Iterable<T3> o3,
     Iterable<T4> o4,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
             yield Tuple4(a, b, c, d);
           }
         }
@@ -68,11 +68,11 @@ extension CartesianExtension<T> on Iterable<T> {
     Iterable<T4> o4,
     Iterable<T5> o5,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
               yield Tuple5(a, b, c, d, e);
             }
           }
@@ -94,12 +94,12 @@ extension CartesianExtension<T> on Iterable<T> {
     Iterable<T5> o5,
     Iterable<T6> o6,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
-              for (var f in o6) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
+              for (final f in o6) {
                 yield Tuple6(a, b, c, d, e, f);
               }
             }
@@ -124,13 +124,13 @@ extension CartesianExtension<T> on Iterable<T> {
     Iterable<T6> o6,
     Iterable<T7> o7,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
-              for (var f in o6) {
-                for (var g in o7) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
+              for (final f in o6) {
+                for (final g in o7) {
                   yield Tuple7(a, b, c, d, e, f, g);
                 }
               }
@@ -157,14 +157,14 @@ extension CartesianExtension<T> on Iterable<T> {
     Iterable<T7> o7,
     Iterable<T8> o8,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
-              for (var f in o6) {
-                for (var g in o7) {
-                  for (var h in o8) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
+              for (final f in o6) {
+                for (final g in o7) {
+                  for (final h in o8) {
                     yield Tuple8(a, b, c, d, e, f, g, h);
                   }
                 }
@@ -193,15 +193,15 @@ extension CartesianExtension<T> on Iterable<T> {
     Iterable<T8> o8,
     Iterable<T9> o9,
   ) sync* {
-    for (var a in this) {
-      for (var b in o2) {
-        for (var c in o3) {
-          for (var d in o4) {
-            for (var e in o5) {
-              for (var f in o6) {
-                for (var g in o7) {
-                  for (var h in o8) {
-                    for (var i in o9) {
+    for (final a in this) {
+      for (final b in o2) {
+        for (final c in o3) {
+          for (final d in o4) {
+            for (final e in o5) {
+              for (final f in o6) {
+                for (final g in o7) {
+                  for (final h in o8) {
+                    for (final i in o9) {
                       yield Tuple9(a, b, c, d, e, f, g, h, i);
                     }
                   }

@@ -21,7 +21,8 @@ extension FillBackwardExtension<T> on Iterable<T?> {
         if (!iterator.moveNext()) {
           if (lastValue == null) {
             throw StateError(
-                'Cannot perform fillBackward on an iterable that contains only null values.');
+              'Cannot perform fillBackward on an iterable that contains only null values.',
+            );
           }
           for (var i = 0; i < nullCount; i++) {
             yield lastValue;

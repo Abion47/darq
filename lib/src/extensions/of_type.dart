@@ -43,7 +43,7 @@ extension OfTypeExtension<T> on Iterable<T> {
   ///       // Result: [0, 1.2]
   ///     }
   Iterable<T> ofType2<T1, T2>() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o is T1 || o is T2) {
         yield o;
       }
@@ -69,7 +69,7 @@ extension OfTypeExtension<T> on Iterable<T> {
   ///       // Result: [0, 1.2, 'a']
   ///     }
   Iterable<T> ofType3<T1, T2, T3>() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o is T1 || o is T2 || o is T3) {
         yield o;
       }
@@ -86,7 +86,7 @@ extension OfTypeExtension<T> on Iterable<T> {
   /// If all elements in the source iterable can be safely cast to one of the provided types,
   /// the resulting iterable will be unchanged.
   Iterable<T> ofType4<T1, T2, T3, T4>() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o is T1 || o is T2 || o is T3 || o is T4) {
         yield o;
       }
@@ -103,7 +103,7 @@ extension OfTypeExtension<T> on Iterable<T> {
   /// If all elements in the source iterable can be safely cast to one of the provided types,
   /// the resulting iterable will be unchanged.
   Iterable<T> ofType5<T1, T2, T3, T4, T5>() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o is T1 || o is T2 || o is T3 || o is T4 || o is T5) {
         yield o;
       }
@@ -120,7 +120,7 @@ extension OfTypeExtension<T> on Iterable<T> {
   /// If all elements in the source iterable can be safely cast to one of the provided types,
   /// the resulting iterable will be unchanged.
   Iterable<T> ofType6<T1, T2, T3, T4, T5, T6>() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o is T1 || o is T2 || o is T3 || o is T4 || o is T5 || o is T6) {
         yield o;
       }
@@ -137,7 +137,7 @@ extension OfTypeExtension<T> on Iterable<T> {
   /// If all elements in the source iterable can be safely cast to one of the provided types,
   /// the resulting iterable will be unchanged.
   Iterable<T> ofType7<T1, T2, T3, T4, T5, T6, T7>() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o is T1 ||
           o is T2 ||
           o is T3 ||
@@ -160,7 +160,7 @@ extension OfTypeExtension<T> on Iterable<T> {
   /// If all elements in the source iterable can be safely cast to one of the provided types,
   /// the resulting iterable will be unchanged.
   Iterable<T> ofType8<T1, T2, T3, T4, T5, T6, T7, T8>() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o is T1 ||
           o is T2 ||
           o is T3 ||
@@ -184,7 +184,7 @@ extension OfTypeExtension<T> on Iterable<T> {
   /// If all elements in the source iterable can be safely cast to one of the provided types,
   /// the resulting iterable will be unchanged.
   Iterable<T> ofType9<T1, T2, T3, T4, T5, T6, T7, T8, T9>() sync* {
-    for (var o in this) {
+    for (final o in this) {
       if (o is T1 ||
           o is T2 ||
           o is T3 ||

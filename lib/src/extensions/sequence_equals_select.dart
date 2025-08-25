@@ -1,4 +1,4 @@
-import '../utility/equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 extension SequenceEqualsSelectExtension<T> on Iterable<T> {
   /// Returns `true` if this iterable is equivalent to the given collection.

@@ -1,4 +1,4 @@
-import 'count.dart';
+import 'package:darq/src/extensions/count.dart';
 
 extension AssertCountExtension<T> on Iterable<T> {
   /// Asserts that any elements in this iterable meet a given condition. If not, an

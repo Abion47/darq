@@ -1,6 +1,6 @@
-import '../extensions/sequence_equals.dart';
-import 'equality_comparer.dart';
-import 'lookup.dart';
+import 'package:darq/src/extensions/sequence_equals.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/lookup.dart';
 
 /// This class is created by calls to `Iterable.groupBy` and isn't intended to be
 /// instantiated directly.
@@ -14,8 +14,11 @@ class GroupByIterable<TSource, TKey> extends Iterable<Grouping<TKey, TSource>> {
   @override
   Iterator<Grouping<TKey, TSource>> get iterator {
     return Lookup.create<TSource, TKey, TSource>(
-            source, keySelector, (a) => a, keyComparer)
-        .iterator;
+      source,
+      keySelector,
+      (a) => a,
+      keyComparer,
+    ).iterator;
   }
 }
 
@@ -29,13 +32,20 @@ class GroupByValueIterable<TSource, TKey, TValue>
   final EqualityComparer<TKey> keyComparer;
 
   const GroupByValueIterable(
-      this.source, this.keySelector, this.valueSelector, this.keyComparer);
+    this.source,
+    this.keySelector,
+    this.valueSelector,
+    this.keyComparer,
+  );
 
   @override
   Iterator<Grouping<TKey, TValue>> get iterator {
     return Lookup.create<TSource, TKey, TValue>(
-            source, keySelector, valueSelector, keyComparer)
-        .iterator;
+      source,
+      keySelector,
+      valueSelector,
+      keyComparer,
+    ).iterator;
   }
 }
 
@@ -50,8 +60,14 @@ class GroupJoinIterable<TSource, TInner, TKey, TResult>
   final TResult Function(TSource, Iterable<TInner>) resultSelector;
   final EqualityComparer<TKey> keyComparer;
 
-  const GroupJoinIterable(this.source, this.inner, this.outerKeySelector,
-      this.innerKeySelector, this.resultSelector, this.keyComparer);
+  const GroupJoinIterable(
+    this.source,
+    this.inner,
+    this.outerKeySelector,
+    this.innerKeySelector,
+    this.resultSelector,
+    this.keyComparer,
+  );
 
   @override
   Iterator<TResult> get iterator => GroupJoinIterator(this);
@@ -66,7 +82,10 @@ class GroupJoinIterator<TSource, TInner, TKey, TResult>
   GroupJoinIterator(this.iterable) {
     _sourceIterator = iterable.source.iterator;
     _lookup = Lookup.createForJoin<TKey, TInner>(
-        iterable.inner, iterable.innerKeySelector, iterable.keyComparer);
+      iterable.inner,
+      iterable.innerKeySelector,
+      iterable.keyComparer,
+    );
   }
 
   late Lookup<TKey, TInner> _lookup;
@@ -86,7 +105,9 @@ class GroupJoinIterator<TSource, TInner, TKey, TResult>
     if (_sourceIterator.moveNext()) {
       final item = _sourceIterator.current;
       _current = iterable.resultSelector(
-          item, _lookup[iterable.outerKeySelector(item)]);
+        item,
+        _lookup[iterable.outerKeySelector(item)],
+      );
       return true;
     }
 
@@ -104,12 +125,20 @@ class GroupSelectIterable<TSource, TKey, TResult> extends Iterable<TResult> {
   final EqualityComparer<TKey> keyComparer;
 
   const GroupSelectIterable(
-      this.source, this.keySelector, this.resultSelector, this.keyComparer);
+    this.source,
+    this.keySelector,
+    this.resultSelector,
+    this.keyComparer,
+  );
 
   @override
   Iterator<TResult> get iterator {
     final lookup = Lookup.create<TSource, TKey, TSource>(
-        source, keySelector, (e) => e, keyComparer);
+      source,
+      keySelector,
+      (e) => e,
+      keyComparer,
+    );
     return lookup.applyResultSelector<TResult>(resultSelector).iterator;
   }
 }
@@ -124,13 +153,22 @@ class GroupSelectValueIterable<TSource, TKey, TValue, TResult>
   final TResult Function(TKey, Iterable<TValue>) resultSelector;
   final EqualityComparer<TKey> keyComparer;
 
-  const GroupSelectValueIterable(this.source, this.keySelector,
-      this.valueSelector, this.resultSelector, this.keyComparer);
+  const GroupSelectValueIterable(
+    this.source,
+    this.keySelector,
+    this.valueSelector,
+    this.resultSelector,
+    this.keyComparer,
+  );
 
   @override
   Iterator<TResult> get iterator {
     final lookup = Lookup.create<TSource, TKey, TValue>(
-        source, keySelector, valueSelector, keyComparer);
+      source,
+      keySelector,
+      valueSelector,
+      keyComparer,
+    );
     return lookup.applyResultSelector<TResult>(resultSelector).iterator;
   }
 }

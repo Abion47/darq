@@ -17,10 +17,11 @@ void main() {
 
     void testTuple(Tuple tuple) {
       expect(
-          tuple,
-          isA<
-              Tuple9<int, double, String, bool, List<dynamic>, Set<dynamic>,
-                  Map<dynamic, dynamic>, Symbol, BigInt>>());
+        tuple,
+        isA<
+            Tuple9<int, double, String, bool, List<dynamic>, Set<dynamic>,
+                Map<dynamic, dynamic>, Symbol, BigInt>>(),
+      );
       expect(tuple, reference);
     }
 
@@ -58,7 +59,7 @@ void main() {
         const <dynamic>{},
         const {},
         const Symbol('empty'),
-        BigInt.zero
+        BigInt.zero,
       ]);
       testTuple(fromList);
 
@@ -80,23 +81,25 @@ void main() {
         'item5': const <dynamic>{},
         'item6': const {},
         'item7': const Symbol('empty'),
-        'item8': BigInt.zero
+        'item8': BigInt.zero,
       });
       testTuple(fromMap);
 
       // From record
       final fromRecord = Tuple9<int, double, String, bool, List<dynamic>,
-          Set<dynamic>, Map<dynamic, dynamic>, Symbol, BigInt>.fromRecord((
-        0,
-        0.1,
-        'a',
-        false,
-        const [],
-        const <dynamic>{},
-        const {},
-        const Symbol('empty'),
-        BigInt.zero,
-      ));
+          Set<dynamic>, Map<dynamic, dynamic>, Symbol, BigInt>.fromRecord(
+        (
+          0,
+          0.1,
+          'a',
+          false,
+          const [],
+          const <dynamic>{},
+          const {},
+          const Symbol('empty'),
+          BigInt.zero,
+        ),
+      );
       testTuple(fromRecord);
     });
 
@@ -154,26 +157,30 @@ void main() {
 
     test('casting', () {
       expect(
-          reference,
-          isA<
-              Tuple9<int, double, String, bool, List<dynamic>, Set<dynamic>,
-                  Map<dynamic, dynamic>, Symbol, BigInt>>());
+        reference,
+        isA<
+            Tuple9<int, double, String, bool, List<dynamic>, Set<dynamic>,
+                Map<dynamic, dynamic>, Symbol, BigInt>>(),
+      );
       expect(
-          reference.asType<num, double, String, bool, List<dynamic>,
-              Set<dynamic>, Map<dynamic, dynamic>, Symbol, BigInt>(),
-          isA<
-              Tuple9<num, double, String, bool, List<dynamic>, Set<dynamic>,
-                  Map<dynamic, dynamic>, Symbol, BigInt>>());
+        reference.asType<num, double, String, bool, List<dynamic>, Set<dynamic>,
+            Map<dynamic, dynamic>, Symbol, BigInt>(),
+        isA<
+            Tuple9<num, double, String, bool, List<dynamic>, Set<dynamic>,
+                Map<dynamic, dynamic>, Symbol, BigInt>>(),
+      );
       expect(
-          reference.asDynamic(),
-          isA<
-              Tuple9<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
-                  dynamic, dynamic, dynamic>>());
+        reference.asDynamic(),
+        isA<
+            Tuple9<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic,
+                dynamic, dynamic, dynamic>>(),
+      );
 
       expect(
-          () => reference.asType<double, double, double, double, double, double,
-              double, double, double>(),
-          throwsA(isA<StateError>()));
+        () => reference.asType<double, double, double, double, double, double,
+            double, double, double>(),
+        throwsA(isA<StateError>()),
+      );
     });
 
     test('cloning', () {
@@ -191,21 +198,25 @@ void main() {
       expect(copy1.item8, equals(BigInt.zero));
 
       // copyWithout
-      final copy2 = reference.copyWithout(indices: [
-        true,
-        false,
-        true,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-      ]) as Tuple3;
+      final copy2 = reference.copyWithout(
+        indices: [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+        ],
+      ) as Tuple3;
 
       expect(copy2, isA<Tuple3<dynamic, dynamic, dynamic>>());
-      expect(copy2.asType<int, String, List<dynamic>>(),
-          isA<Tuple3<int, String, List<dynamic>>>());
+      expect(
+        copy2.asType<int, String, List<dynamic>>(),
+        isA<Tuple3<int, String, List<dynamic>>>(),
+      );
       expect(copy2.item0, isA<int>());
       expect(copy2.item1, isA<String>());
       expect(copy2.item2, isA<List<dynamic>>());
@@ -230,19 +241,20 @@ void main() {
       final record = reference.toRecord();
 
       expect(
-          record,
-          isA<
-              (
-                int,
-                double,
-                String,
-                bool,
-                List<dynamic>,
-                Set<dynamic>,
-                Map<dynamic, dynamic>,
-                Symbol,
-                BigInt,
-              )>());
+        record,
+        isA<
+            (
+              int,
+              double,
+              String,
+              bool,
+              List<dynamic>,
+              Set<dynamic>,
+              Map<dynamic, dynamic>,
+              Symbol,
+              BigInt,
+            )>(),
+      );
       expect(record.$1, 0);
       expect(record.$2, 0.1);
       expect(record.$3, 'a');
@@ -305,8 +317,10 @@ void main() {
     });
 
     test('toString', () {
-      expect(reference.toString(),
-          '(0, 0.1, a, false, [], {}, {}, Symbol("empty"), 0)');
+      expect(
+        reference.toString(),
+        '(0, 0.1, a, false, [], {}, {}, Symbol("empty"), 0)',
+      );
     });
   });
 }

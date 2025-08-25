@@ -1,5 +1,5 @@
-import '../utility/equality_comparer.dart';
-import '../utility/grouping.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/grouping.dart';
 
 extension GroupSelectValueExtension<T> on Iterable<T> {
   /// Groups the elements in the iterable by a key, maps the elements to
@@ -71,6 +71,11 @@ extension GroupSelectValueExtension<T> on Iterable<T> {
     keyComparer ??= EqualityComparer.forType<TKey>();
 
     return GroupSelectValueIterable(
-        this, keySelector, valueSelector, resultSelector, keyComparer);
+      this,
+      keySelector,
+      valueSelector,
+      resultSelector,
+      keyComparer,
+    );
   }
 }

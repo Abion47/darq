@@ -3,7 +3,7 @@ extension FillMissingExtension<T> on Iterable<T?> {
   ///
   /// If this iterable doesn't contain any null values, the iterable will be unaffected.
   Iterable<T> fillMissing(T value) sync* {
-    for (var o in this) {
+    for (final o in this) {
       yield o ?? value;
     }
   }

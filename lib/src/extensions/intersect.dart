@@ -32,7 +32,7 @@ extension IntersectExtension<T> on Iterable<T> {
     selector ??= (T v) => v as Object;
 
     final set = Set<dynamic>.from(other.map<dynamic>(selector));
-    for (var v in this) {
+    for (final v in this) {
       if (set.contains(selector(v))) yield v;
     }
   }

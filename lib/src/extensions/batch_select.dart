@@ -26,12 +26,15 @@ extension BatchSelectExtension<T> on Iterable<T> {
   }) sync* {
     if (size <= 0) {
       throw RangeError.value(
-          size, 'size', 'The value of "size" must be a positive integer.');
+        size,
+        'size',
+        'The value of "size" must be a positive integer.',
+      );
     }
 
     var package = <T>[];
 
-    for (var v in this) {
+    for (final v in this) {
       package.add(v);
       if (package.length >= size) {
         yield selector(package);

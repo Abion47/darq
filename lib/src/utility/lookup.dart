@@ -1,5 +1,5 @@
-import 'equality_comparer.dart';
-import 'grouping.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/grouping.dart';
 
 abstract class ILookup<TKey, TValue> {
   int get count;
@@ -75,7 +75,7 @@ class Lookup<TKey, TValue> extends Iterable<Grouping<TKey, TValue>>
     return Iterable<TValue>.empty();
   }
 
-  operator []=(TKey key, TValue value) {
+  void operator []=(TKey key, TValue value) {
     getGrouping(key, true)?.add(value);
   }
 
@@ -101,7 +101,8 @@ class Lookup<TKey, TValue> extends Iterable<Grouping<TKey, TValue>>
   }
 
   Iterable<TResult> applyResultSelector<TResult>(
-      TResult Function(TKey key, Iterable<TValue> group) resultSelector) sync* {
+    TResult Function(TKey key, Iterable<TValue> group) resultSelector,
+  ) sync* {
     var g = lastGrouping;
     if (g != null) {
       do {
@@ -152,7 +153,7 @@ class Lookup<TKey, TValue> extends Iterable<Grouping<TKey, TValue>>
     do {
       g = g?.next;
       if (g == null) {
-        throw StateError('There shouldn\'t be a null group in groupings');
+        throw StateError("There shouldn't be a null group in groupings");
       }
       final index = g.hash % newSize;
       g.hashNext = newGroupings[index];

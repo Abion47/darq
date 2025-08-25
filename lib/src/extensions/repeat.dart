@@ -7,7 +7,10 @@ extension RepeatExtension<T> on Iterable<T> {
   Iterable<T> repeat(int count) sync* {
     if (count < 0) {
       throw ArgumentError.value(
-          count, 'count', 'The value of "count" must be greater than zero.');
+        count,
+        'count',
+        'The value of "count" must be greater than zero.',
+      );
     }
 
     for (var i = 0; i < count; i++) {

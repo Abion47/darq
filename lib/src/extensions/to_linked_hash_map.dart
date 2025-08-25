@@ -24,7 +24,7 @@ extension ToLinkedHashMapExtension<T> on Iterable<T> {
     bool modifiable = true,
   }) {
     final map =
-        LinkedHashMap.fromEntries([for (var o in this) entrySelector(o)]);
+        LinkedHashMap.fromEntries([for (final o in this) entrySelector(o)]);
     if (modifiable) return map;
     return UnmodifiableMapView(map);
   }

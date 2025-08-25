@@ -1,4 +1,4 @@
-import 'equality_comparer.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
 
 abstract class OrderedIterable<T> extends Iterable<T> {
   Iterable<T> source;
@@ -7,11 +7,16 @@ abstract class OrderedIterable<T> extends Iterable<T> {
   IterableSorter<T> getIterableSorter(IterableSorter<T> next);
 
   OrderedIterable<T> createOrderedIterable<TNewKey>(
-      TNewKey Function(T) keySelector,
-      EqualityComparer<TNewKey> keyComparer,
-      bool descending) {
+    TNewKey Function(T) keySelector,
+    EqualityComparer<TNewKey> keyComparer,
+    bool descending,
+  ) {
     final result = InternalOrderedIterable<T, TNewKey>(
-        source, keySelector, keyComparer, descending);
+      source,
+      keySelector,
+      keyComparer,
+      descending,
+    );
     result.parent = this;
     return result;
   }
@@ -26,9 +31,12 @@ class InternalOrderedIterable<TValue, TKey> extends OrderedIterable<TValue> {
 
   OrderedIterable<TValue>? parent;
 
-  InternalOrderedIterable(Iterable<TValue> source, this.keySelector,
-      this.keyComparer, this.descending)
-      : super(source) {
+  InternalOrderedIterable(
+    Iterable<TValue> source,
+    this.keySelector,
+    this.keyComparer,
+    this.descending,
+  ) : super(source) {
     this.source = source;
   }
 
@@ -46,7 +54,11 @@ class InternalOrderedIterable<TValue, TKey> extends OrderedIterable<TValue> {
   @override
   IterableSorter<TValue> getIterableSorter(IterableSorter<TValue>? next) {
     IterableSorter<TValue> sorter = InternalIterableSorter<TValue, TKey>(
-        keySelector, keyComparer, descending, next);
+      keySelector,
+      keyComparer,
+      descending,
+      next,
+    );
     if (parent != null) sorter = parent!.getIterableSorter(sorter);
     return sorter;
   }
@@ -64,9 +76,11 @@ abstract class IterableSorter<T> {
   }
 
   void quickSort(List<int> map, int left, int right) {
+    var left0 = left;
+    var right0 = right;
     do {
-      var i = left;
-      var j = right;
+      var i = left0;
+      var j = right0;
       final x = map[i + ((j - i) >> 1)];
       do {
         while (i < map.length && compareKeys(x, map[i]) > 0) {
@@ -84,14 +98,14 @@ abstract class IterableSorter<T> {
         i++;
         j--;
       } while (i <= j);
-      if (j - left <= right - i) {
-        if (left < j) quickSort(map, left, j);
-        left = i;
+      if (j - left0 <= right0 - i) {
+        if (left0 < j) quickSort(map, left0, j);
+        left0 = i;
       } else {
-        if (i < right) quickSort(map, i, right);
-        right = j;
+        if (i < right0) quickSort(map, i, right0);
+        right0 = j;
       }
-    } while (left < right);
+    } while (left0 < right0);
   }
 }
 
@@ -149,7 +163,7 @@ class OrderedBuffer<T> extends Iterable<T> {
   @override
   Iterator<T> get iterator => iterate().iterator;
   Iterable<T> iterate() sync* {
-    for (var index in orderedMap) {
+    for (final index in orderedMap) {
       yield data[index];
     }
   }

@@ -43,8 +43,10 @@ void main() {
     test('on Strings with comparer', () {
       final list = 'abCdeBcf'.iterable.toList();
       final result = list
-          .splitSequence('bc'.iterable,
-              comparer: (a, b) => a.toLowerCase() == b.toLowerCase())
+          .splitSequence(
+            'bc'.iterable,
+            comparer: (a, b) => a.toLowerCase() == b.toLowerCase(),
+          )
           .memoize();
       expect(result.length, 3);
       expect(result.elementAt(0), orderedEquals(<String>['a']));

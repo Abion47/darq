@@ -1,6 +1,6 @@
-import '../utility/equality_comparer.dart';
-import '../utility/grouping.dart';
-import '../utility/lookup.dart';
+import 'package:darq/src/utility/equality_comparer.dart';
+import 'package:darq/src/utility/grouping.dart';
+import 'package:darq/src/utility/lookup.dart';
 
 extension JoinMapExtension<T> on Iterable<T> {
   /// Finds keys in this iterable with matching keys in the [inner] collection

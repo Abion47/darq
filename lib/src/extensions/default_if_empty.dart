@@ -19,7 +19,7 @@ extension DefaultIfEmptyExtension<T> on Iterable<T> {
   ///     }
   Iterable<T> defaultIfEmpty(T defaultVal) sync* {
     var hasValues = false;
-    for (var v in this) {
+    for (final v in this) {
       yield v;
       hasValues = true;
     }

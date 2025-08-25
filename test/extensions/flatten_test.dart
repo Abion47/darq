@@ -7,7 +7,7 @@ void main() {
       final list = [
         ['a'],
         ['b'],
-        ['c', 'd']
+        ['c', 'd'],
       ];
       final result = list.flatten();
       expect(result, orderedEquals(<String>['a', 'b', 'c', 'd']));

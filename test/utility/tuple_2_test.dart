@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   group('tuple2', () {
-    final reference = Tuple2(
+    const reference = Tuple2(
       0,
       0.1,
     );
@@ -15,7 +15,7 @@ void main() {
 
     test('construction', () {
       // From Constructor
-      final constructed = Tuple2(
+      const constructed = Tuple2(
         0,
         0.1,
       );
@@ -77,7 +77,9 @@ void main() {
       expect(reference.asDynamic(), isA<Tuple2<dynamic, dynamic>>());
 
       expect(
-          () => reference.asType<double, double>(), throwsA(isA<StateError>()));
+        () => reference.asType<double, double>(),
+        throwsA(isA<StateError>()),
+      );
     });
 
     test('cloning', () {
@@ -88,10 +90,12 @@ void main() {
       expect(copy1.item1, equals(1.1));
 
       // copyWithout
-      final copy2 = reference.copyWithout(indices: [
-        true,
-        false,
-      ]) as Tuple1;
+      final copy2 = reference.copyWithout(
+        indices: [
+          true,
+          false,
+        ],
+      ) as Tuple1;
 
       expect(copy2, isA<Tuple1<dynamic>>());
       expect(copy2.asType<int>(), isA<Tuple1<int>>());
@@ -120,8 +124,8 @@ void main() {
     });
 
     test('comparison', () {
-      final otherA = Tuple2(0, 0.1);
-      final otherB = Tuple2(10, 0.1);
+      const otherA = Tuple2(0, 0.1);
+      const otherB = Tuple2(10, 0.1);
 
       expect(reference == otherA, isTrue);
       expect(reference.hashCode, otherA.hashCode);

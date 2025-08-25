@@ -24,7 +24,7 @@ extension MathConsumerExtensions<T> on Iterable<T> {
     if (condition == null) return length;
 
     var count = 0;
-    for (var v in this) {
+    for (final v in this) {
       if (condition(v)) {
         count++;
       }

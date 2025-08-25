@@ -5,8 +5,12 @@ extension ExcludeAtExtension<T> on Iterable<T> {
   /// unchanged. If [index] is less than zero, a [RangeError] is thrown.
   Iterable<T> excludeAt(int index) sync* {
     if (index < 0) {
-      throw RangeError.index(index, this, 'index',
-          'The value of "index" must be greater than or equal to zero.');
+      throw RangeError.index(
+        index,
+        this,
+        'index',
+        'The value of "index" must be greater than or equal to zero.',
+      );
     }
     if (index == 0) {
       yield* skip(1);

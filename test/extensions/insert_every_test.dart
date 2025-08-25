@@ -8,7 +8,9 @@ void main() {
 
       final result = list.insertEvery(6, step: 2);
       expect(
-          result, orderedEquals(<int>[1, 2, 6, 3, 4, 6, 5, 6, 6, 7, 8, 6, 9]));
+        result,
+        orderedEquals(<int>[1, 2, 6, 3, 4, 6, 5, 6, 6, 7, 8, 6, 9]),
+      );
 
       final result2 = list.insertEvery(6, step: 4);
       expect(result2, orderedEquals(<int>[1, 2, 3, 4, 6, 5, 6, 7, 8, 6, 9]));

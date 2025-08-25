@@ -7,11 +7,14 @@ extension TakeEveryExtension<T> on Iterable<T> {
   Iterable<T> takeEvery(int step) sync* {
     if (step <= 0) {
       throw RangeError.value(
-          step, 'step', 'The value of "step" must be a positive integer.');
+        step,
+        'step',
+        'The value of "step" must be a positive integer.',
+      );
     }
 
     var count = 0;
-    for (var o in this) {
+    for (final o in this) {
       count++;
       if (count == step) {
         yield o;

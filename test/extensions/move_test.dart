@@ -15,6 +15,18 @@ void main() {
       expect(result, orderedEquals(<int>[3, 4, 0, 1, 2, 5]));
     });
 
+    test('No-op when count is zero', () {
+      final list = [0, 1, 2, 3, 4, 5];
+      final result = list.move(3, 0, 1);
+      expect(result, orderedEquals(<int>[0, 1, 2, 3, 4, 5]));
+    });
+
+    test('No-op when "from" equals "to"', () {
+      final list = [0, 1, 2, 3, 4, 5];
+      final result = list.move(2, 2, 2);
+      expect(result, orderedEquals(<int>[0, 1, 2, 3, 4, 5]));
+    });
+
     test('Error: "from" less than zero', () {
       final list = [0, 1, 2, 3, 4, 5];
       void task() => list.move(-1, 2, 0);

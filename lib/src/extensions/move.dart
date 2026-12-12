@@ -38,6 +38,7 @@ extension MoveExtension<T> on Iterable<T> {
 
     if (from == to || count == 0) {
       yield* this;
+      return;
     }
 
     Iterable<T> innerLoop(
